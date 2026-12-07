@@ -1,2 +1,22 @@
-# ai-application-course-notes
-AI application course learning notes and GitHub Pages site
+# 人工智能应用课程学习笔记
+
+这是一份面向初学者的五次人工智能应用课程学习笔记，内容涵盖：
+
+- 常见 AI 工具、提示词与风险控制；
+- DeepSeek API、Codex 项目开发与 GitHub 提交；
+- Markdown 笔记、GitHub Pages 部署与 Skills；
+- 后两次课程的低难度待确认方案。
+
+## 在线阅读
+
+GitHub Pages 完成首次发布后，可从仓库右侧的 **Deployments** 或 **Environments** 区域进入在线版本。
+
+## 本地文件
+
+- `index.md`：GitHub Pages 首页，也是完整笔记；
+- `人工智能应用课程学习笔记.md`：保留的本地源文件；
+- `_config.yml`：GitHub Pages 站点配置。
+
+## 更新方式
+
+修改 `index.md` 并提交到 `main` 分支后，GitHub Pages 会自动重新构建在线页面。
