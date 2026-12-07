@@ -9,7 +9,9 @@
 
 ## 在线阅读
 
-GitHub Pages 完成首次发布后，可从仓库右侧的 **Deployments** 或 **Environments** 区域进入在线版本。
+在线版本：<https://cxt-ui.github.io/ai-application-course-notes/>
+
+任何人都可以直接访问该地址阅读课程笔记，无需登录 GitHub。
 
 ## 本地文件
 
