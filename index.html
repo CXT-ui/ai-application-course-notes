@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人工智能应用课程学习笔记</title>
+<meta name="description" content="从 AI 工具使用、DeepSeek API 和 Codex，到 GitHub 发布与 Skills 的系统学习笔记。">
+<meta name="author" content="CXT-ui">
+<meta name="theme-color" content="#f5f2ea">
+<meta property="og:title" content="人工智能应用课程学习笔记">
+<meta property="og:description" content="从 AI 工具使用、DeepSeek API 和 Codex，到 GitHub 发布与 Skills 的系统学习笔记。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxt-ui.github.io/ai-application-course-notes/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%230e2b25%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2243%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2226%22%20font-weight%3D%22700%22%20fill%3D%22%23f4efe3%22%20text-anchor%3D%22middle%22%3EAI%3C%2Ftext%3E%3C%2Fsvg%3E">
+<script>try{var t=localStorage.getItem('cxt-ai-notes-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark')}}catch(e){}</script>
+<style>
+/* =========================================================
+   AI 应用课程笔记 · 单页文档站样式
+   ========================================================= */
+:root{
+  --header-h: 64px;
+  --bg: #f5f2ea;
+  --bg-deep: #efe9dd;
+  --surface: #fffdf8;
+  --surface-2: #f6f2e9;
+  --ink: #1b2421;
+  --ink-2: #45514c;
+  --muted: #7c8781;
+  --line: #e4ddcf;
+  --line-strong: #cfc6b4;
+  --accent: #1f6f5c;
+  --accent-strong: #145244;
+  --accent-soft: #dfeee7;
+  --gold: #b07a2a;
+  --gold-soft: #f3e7d1;
+  --ghost-stroke: #d9d0be;
+  --hero-bg: #0e2b25;
+  --hero-ink: #f4efe3;
+  --code-bg: #0d1f1a;
+  --code-ink: #d8e6df;
+  --shadow: 0 24px 60px -40px rgba(20, 40, 35, .45);
+  --radius: 22px;
+  --content-size: 15.5px;
+  --font-sans: "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+html.dark{
+  --bg: #0d1211;
+  --bg-deep: #0a0f0e;
+  --surface: #141b18;
+  --surface-2: #19221f;
+  --ink: #e9e7de;
+  --ink-2: #b7c0ba;
+  --muted: #8a948e;
+  --line: #27312d;
+  --line-strong: #38443f;
+  --accent: #6fc3a8;
+  --accent-strong: #93d8c1;
+  --accent-soft: #17332a;
+  --gold: #d9a35c;
+  --gold-soft: #2a2215;
+  --ghost-stroke: #2c3733;
+  --code-bg: #09100d;
+  --code-ink: #d0e0d8;
+  --shadow: 0 30px 70px -40px rgba(0,0,0,.8);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header-h) + 20px)}
+body{
+  margin:0;
+  font-family:var(--font-sans);
+  background:
+    radial-gradient(1100px 520px at 88% -8%, color-mix(in srgb, var(--gold-soft) 55%, transparent), transparent 62%),
+    radial-gradient(900px 500px at -10% 30%, color-mix(in srgb, var(--accent-soft) 42%, transparent), transparent 60%),
+    var(--bg);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:color-mix(in srgb, var(--accent) 26%, transparent)}
+a{color:var(--accent-strong)}
+img{max-width:100%}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:400;background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13px;text-decoration:none;transition:top .2s}
+.skip-link:focus{top:12px}
+
+/* ---------- 顶部进度与导航 ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:220;background:linear-gradient(90deg, var(--accent), var(--gold));box-shadow:0 0 12px color-mix(in srgb, var(--accent) 50%, transparent)}
+.site-header{
+  position:fixed;top:0;left:0;right:0;height:var(--header-h);z-index:200;
+  display:flex;align-items:center;
+  background:color-mix(in srgb, var(--bg) 84%, transparent);
+  backdrop-filter:blur(16px) saturate(1.2);
+  -webkit-backdrop-filter:blur(16px) saturate(1.2);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{width:100%;max-width:1440px;margin:0 auto;padding:0 40px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
+.logo{width:35px;height:35px;border-radius:11px;background:linear-gradient(145deg,#2a7d68,#0e2b25);display:grid;place-items:center;color:#f4efe3;font-family:var(--font-serif);font-size:15px;font-weight:700;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18), 0 8px 18px -12px rgba(14,43,37,.8)}
+.brand-text{display:flex;flex-direction:column;line-height:1.2}
+.brand-name{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+.brand-sub{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.16em;color:var(--muted);margin-top:2px}
+.quick-nav{display:flex;align-items:center;gap:2px;flex:1;min-width:0}
+.quick-nav a{font-size:13px;color:var(--muted);text-decoration:none;padding:7px 11px;border-radius:9px;white-space:nowrap;transition:color .15s, background .15s}
+.quick-nav a:hover{color:var(--ink);background:var(--surface-2)}
+.header-actions{display:flex;align-items:center;gap:5px;margin-left:auto}
+.icon-btn{width:37px;height:37px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink-2);display:grid;place-items:center;cursor:pointer;position:relative;transition:background .15s, color .15s, border-color .15s}
+.icon-btn:hover{background:var(--surface-2);border-color:var(--line);color:var(--ink)}
+.icon-btn svg{width:18px;height:18px}
+.icon-btn .icon-sun{display:none}
+html.dark .icon-btn .icon-sun{display:block}
+html.dark .icon-btn .icon-moon{display:none}
+.menu-btn{display:none}
+.menu-btn svg{width:20px;height:20px}
+
+/* ---------- 布局 ---------- */
+.layout{display:grid;grid-template-columns:296px minmax(0,1fr);gap:52px;max-width:1440px;margin:0 auto;padding:0 40px}
+main{min-width:0;max-width:940px;padding:34px 0 110px}
+
+/* ---------- 侧栏 ---------- */
+.sidebar{position:sticky;top:var(--header-h);align-self:start;height:calc(100vh - var(--header-h));overflow-y:auto;overscroll-behavior:contain;padding:30px 6px 40px 0;scrollbar-width:thin}
+.sidebar::-webkit-scrollbar{width:6px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:3px}
+.drawer-head{display:none;align-items:center;justify-content:space-between;margin-bottom:14px}
+.side-title{display:flex;align-items:center;justify-content:space-between;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.18em;color:var(--muted);margin:2px 4px 12px}
+.side-title span:last-child{letter-spacing:.05em;color:var(--line-strong)}
+.search{position:relative;margin-bottom:14px}
+.search>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none}
+.search input{width:100%;height:40px;border-radius:11px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 36px 0 34px;font-size:13px;outline:none;transition:border-color .15s, box-shadow .15s}
+.search input::placeholder{color:var(--muted)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent)}
+.search kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:10px;color:var(--muted);border:1px solid var(--line);background:var(--surface-2);border-radius:5px;padding:1px 6px;line-height:1.5}
+.search-status{display:none;font-size:11.5px;color:var(--muted);margin:-4px 4px 10px}
+.search-status.show{display:block}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav-group{position:relative}
+.nav-row{display:flex;align-items:flex-start;gap:2px}
+.nav-link{flex:1;display:flex;align-items:baseline;gap:9px;padding:8px 10px;border-radius:9px;text-decoration:none;color:var(--ink-2);font-size:13.5px;line-height:1.55;transition:background .15s, color .15s}
+.nav-link:hover{background:var(--surface-2);color:var(--ink)}
+.nav-link.active{background:var(--accent-soft);color:var(--accent-strong);font-weight:650}
+.nav-no{flex:none;width:19px;font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;color:var(--muted);font-weight:500;padding-top:1px}
+.nav-link.active .nav-no{color:var(--accent)}
+.nav-link .nav-text{min-width:0}
+.nav-toggle{flex:none;width:26px;height:32px;margin-top:2px;border:0;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;border-radius:7px}
+.nav-toggle:hover{background:var(--surface-2);color:var(--ink)}
+.nav-toggle svg{width:13px;height:13px;transition:transform .2s ease}
+.nav-group.open .nav-toggle svg{transform:rotate(90deg)}
+.nav-sub{list-style:none;margin:1px 0 8px 10px;padding:2px 0 2px 19px;border-left:1px solid var(--line);display:none}
+.nav-group.open .nav-sub{display:block}
+.nav-sub a{display:block;padding:5px 9px;border-radius:7px;color:var(--muted);font-size:12.5px;line-height:1.55;text-decoration:none;transition:background .15s, color .15s}
+.nav-sub a:hover{background:var(--surface-2);color:var(--ink)}
+.nav-sub a.active{color:var(--accent-strong);background:var(--accent-soft);font-weight:600}
+.nav-group.hidden{display:none}
+.nav-sub li.hidden{display:none}
+.side-tools{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}
+.size-label{font-family:var(--font-mono);letter-spacing:.08em;margin-right:2px}
+.size-btn{height:26px;min-width:30px;padding:0 8px;border-radius:7px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font-size:11.5px;cursor:pointer}
+.size-btn:hover{border-color:var(--line-strong);color:var(--ink)}
+.side-links{display:flex;align-items:center;gap:10px;margin:14px 4px 0;font-size:11.5px;color:var(--muted)}
+.side-links a{color:var(--muted);text-decoration:none}
+.side-links a:hover{color:var(--accent-strong);text-decoration:underline}
+
+/* ---------- 首屏 ---------- */
+.hero{
+  position:relative;overflow:hidden;border-radius:28px;color:var(--hero-ink);
+  background:
+    radial-gradient(120% 110% at 100% 0%, rgba(64,170,138,.30), transparent 56%),
+    radial-gradient(100% 100% at 0% 100%, rgba(217,163,92,.16), transparent 58%),
+    linear-gradient(158deg, #13362e 0%, #0c2721 55%, #0a211c 100%);
+  padding:clamp(30px, 4.2vw, 56px);
+  display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(24px, 3vw, 48px);
+  box-shadow:0 40px 90px -50px rgba(10,33,28,.75), inset 0 0 0 1px rgba(255,255,255,.07);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 70% 20%, #000 20%, transparent 75%);
+  mask-image:radial-gradient(ellipse 90% 80% at 70% 20%, #000 20%, transparent 75%);
+}
+.hero::after{
+  content:"";position:absolute;width:420px;height:420px;right:-140px;top:-180px;border-radius:50%;
+  border:1px solid rgba(244,239,227,.12);box-shadow:0 0 0 60px rgba(244,239,227,.035), 0 0 0 130px rgba(244,239,227,.02);pointer-events:none;
+}
+.hero-main{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.hero-eyebrow{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:10.5px;letter-spacing:.24em;color:rgba(244,239,227,.62);text-transform:uppercase}
+.hero-eyebrow::before{content:"";width:26px;height:1px;background:currentColor;opacity:.7}
+.hero h1{
+  margin:16px 0 14px;font-size:clamp(30px, 3.4vw, 44px);line-height:1.28;letter-spacing:-.02em;font-weight:760;
+  color:#fbf8ee;text-wrap:balance;
+}
+.hero-lede{margin:0;max-width:36em;font-size:14.5px;line-height:1.85;color:rgba(244,239,227,.74);text-wrap:balance}
+.hero-meta{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 26px}
+.hero-meta span{font-size:11.5px;line-height:1.6;padding:4px 10px;border-radius:999px;border:1px solid rgba(244,239,227,.16);background:rgba(244,239,227,.05);color:rgba(244,239,227,.78);backdrop-filter:blur(4px)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 19px;border-radius:11px;font-size:13.5px;font-weight:600;text-decoration:none;border:1px solid transparent;transition:transform .15s, background .15s, border-color .15s, color .15s}
+.btn svg{width:15px;height:15px;flex:none;transition:transform .15s}
+.btn:hover svg{transform:translateX(2px)}
+.btn-primary{background:#f4efe3;color:#12352d;box-shadow:0 10px 26px -14px rgba(0,0,0,.55)}
+.btn-primary:hover{background:#fffdf6;transform:translateY(-1px)}
+.btn-ghost{border-color:rgba(244,239,227,.26);color:#f4efe3;background:rgba(244,239,227,.04)}
+.btn-ghost:hover{border-color:rgba(244,239,227,.45);background:rgba(244,239,227,.09)}
+.lesson-grid{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:11px;align-content:center}
+.lesson-card{display:flex;flex-direction:column;gap:5px;padding:15px 16px;border-radius:15px;text-decoration:none;color:inherit;background:rgba(244,239,227,.055);border:1px solid rgba(244,239,227,.13);backdrop-filter:blur(6px);transition:background .18s, border-color .18s, transform .18s}
+.lesson-card:hover{background:rgba(244,239,227,.1);border-color:rgba(244,239,227,.25);transform:translateY(-2px)}
+.lesson-no{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.18em;color:rgba(244,239,227,.45)}
+.lesson-card strong{font-size:13.5px;line-height:1.45;color:#f7f2e6;font-weight:650}
+.lesson-card span{font-size:11px;line-height:1.55;color:rgba(244,239,227,.55)}
+.hero-stats{position:relative;z-index:1;grid-column:1 / -1;display:grid;grid-template-columns:repeat(4, 1fr);gap:18px;border-top:1px solid rgba(244,239,227,.13);padding-top:22px;margin-top:4px}
+.stat{display:flex;flex-direction:column;gap:1px;min-width:0}
+.stat b{font-family:var(--font-sans);font-size:23px;font-weight:700;letter-spacing:-.02em;color:#f8f4e8;line-height:1.3;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:rgba(244,239,227,.55);letter-spacing:.04em;white-space:nowrap}
+.stat b small{font-family:var(--font-mono);font-size:11px;font-weight:500;color:rgba(244,239,227,.5);margin-left:3px;letter-spacing:.06em}
+
+/* ---------- 章节卡片 ---------- */
+.chapter{
+  position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(26px, 3.6vw, 46px);margin-bottom:26px;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset, var(--shadow);
+  scroll-margin-top:calc(var(--header-h) + 22px);
+}
+html.dark .chapter{box-shadow:inset 0 1px 0 rgba(255,255,255,.03), var(--shadow)}
+.chapter-head{position:relative;margin:0 0 20px;min-height:34px}
+.ghost-no{
+  position:absolute;right:-4px;top:-34px;font-family:var(--font-mono);font-size:clamp(64px, 7vw, 94px);line-height:1;font-weight:700;
+  color:transparent;-webkit-text-stroke:1px var(--ghost-stroke);opacity:.65;pointer-events:none;user-select:none;letter-spacing:-.04em;
+}
+.kicker{display:flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:0 0 9px}
+.kicker::before{content:"";width:22px;height:1px;background:currentColor;opacity:.55}
+.chapter h2{margin:0;font-size:clamp(23px, 2.5vw, 30px);line-height:1.4;letter-spacing:-.015em;font-weight:750;color:var(--ink);padding-right:76px;text-wrap:balance}
+.h-anchor{display:inline-block;margin-left:9px;font-family:var(--font-mono);font-size:.62em;color:var(--muted);text-decoration:none;opacity:0;transition:opacity .15s, color .15s;vertical-align:middle;font-weight:400}
+h2:hover .h-anchor,h3:hover .h-anchor,.h-anchor:focus-visible{opacity:1}
+.h-anchor:hover{color:var(--accent)}
+.chapter-toc{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:0 0 20px;margin:0 0 26px;border-bottom:1px dashed var(--line)}
+.toc-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.14em;color:var(--muted);margin-right:4px;white-space:nowrap}
+.chip{display:inline-block;font-size:12px;line-height:1.6;color:var(--ink-2);text-decoration:none;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;transition:color .15s, border-color .15s, background .15s}
+.toc-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.chip:hover{color:var(--accent-strong);border-color:color-mix(in srgb, var(--accent) 45%, var(--line));background:var(--accent-soft)}
+.chapter-body{font-size:var(--content-size);line-height:1.95;color:var(--ink-2)}
+.chapter-body>p:first-child{margin-top:0}
+.chapter-body p{margin:0 0 15px}
+.chapter-body strong{color:var(--ink);font-weight:650}
+.chapter-body em{color:var(--ink)}
+.chapter-body h3{
+  display:flex;align-items:baseline;gap:11px;margin:40px 0 14px;font-size:19.5px;line-height:1.55;font-weight:700;color:var(--ink);
+  scroll-margin-top:calc(var(--header-h) + 20px);text-wrap:balance;
+}
+.chapter-body h3::before{content:"";flex:none;width:6px;height:17px;border-radius:3px;background:linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 25%, var(--gold)));align-self:center;transform:translateY(-1px)}
+.chapter-body h4{margin:26px 0 10px;font-size:15px;line-height:1.6;font-weight:700;color:var(--ink);scroll-margin-top:calc(var(--header-h) + 20px)}
+.chapter-body h4::before{content:"◆";font-size:7px;color:var(--gold);margin-right:8px;vertical-align:2px}
+.chapter-body ul,.chapter-body ol{margin:0 0 18px;padding-left:1.45em}
+.chapter-body li{margin:6px 0}
+.chapter-body li::marker{color:var(--accent);font-weight:600}
+.chapter-body ul ul,.chapter-body ol ol,.chapter-body ul ol,.chapter-body ol ul{margin:5px 0 8px}
+.chapter-body a{color:var(--accent-strong);text-decoration:underline;text-decoration-color:color-mix(in srgb, var(--accent) 35%, transparent);text-underline-offset:3px;transition:text-decoration-color .15s;overflow-wrap:anywhere}
+.chapter-body a:hover{text-decoration-color:var(--accent)}
+.chapter-body blockquote{margin:18px 0;padding:15px 20px;border-left:3px solid var(--gold);background:linear-gradient(90deg, var(--gold-soft), transparent 85%);border-radius:0 12px 12px 0;color:var(--ink-2)}
+.chapter-body blockquote p{margin:0 0 8px}
+.chapter-body blockquote p:last-child{margin:0}
+.chapter-body hr{display:none}
+.table-wrap{margin:18px 0 24px;border:1px solid var(--line);border-radius:14px;overflow:auto;background:var(--surface);box-shadow:0 1px 0 rgba(255,255,255,.4) inset}
+.table-wrap table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.7;min-width:560px}
+.table-wrap th{background:var(--surface-2);text-align:left;font-weight:650;color:var(--ink);padding:11px 14px;font-size:12.5px;letter-spacing:.02em;border-bottom:1px solid var(--line);white-space:nowrap}
+.table-wrap td{padding:11px 14px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink-2)}
+.table-wrap td:first-child{white-space:nowrap}
+.table-wrap tbody tr:first-child td{border-top:0}
+.table-wrap tbody tr:hover td{background:color-mix(in srgb, var(--accent-soft) 40%, transparent)}
+.chapter-body code{font-family:var(--font-mono);font-size:.88em;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--accent-strong);white-space:nowrap}
+.code{margin:18px 0 24px;border-radius:14px;overflow:hidden;background:var(--code-bg);border:1px solid color-mix(in srgb, var(--code-bg) 70%, var(--line));box-shadow:0 18px 40px -30px rgba(0,0,0,.6)}
+.code-head{display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.035);color:#93a89f}
+.code-dots{display:flex;gap:5px;margin-right:2px}
+.code-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.16)}
+.code-dots i:nth-child(1){background:rgba(224,130,110,.55)}
+.code-dots i:nth-child(2){background:rgba(222,183,108,.55)}
+.code-dots i:nth-child(3){background:rgba(118,183,150,.55)}
+.code-lang{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase}
+.code-copy{margin-left:auto;border:1px solid rgba(255,255,255,.12);background:transparent;color:#a7bab1;font-size:11px;line-height:1;padding:5px 10px;border-radius:7px;cursor:pointer;transition:background .15s, color .15s, border-color .15s}
+.code-copy:hover{background:rgba(255,255,255,.08);color:#f4efe3;border-color:rgba(255,255,255,.25)}
+.code-copy.done{color:#9fe0c6;border-color:rgba(159,224,198,.4)}
+.code pre{margin:0;padding:17px 18px 18px;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.75;color:var(--code-ink);tab-size:2}
+.code pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit;white-space:pre}
+.code pre code.language-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.task-check{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:4px 0 0;border:1.5px solid var(--line-strong);border-radius:6px;background:var(--surface);cursor:pointer;position:relative;transition:background .15s, border-color .15s}
+.task-check:hover{border-color:var(--accent)}
+.task-check:checked{background:var(--accent);border-color:var(--accent)}
+.task-check:checked::after{content:"";position:absolute;left:5px;top:2px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(43deg)}
+.chapter-body li.task{list-style:none;display:flex;align-items:flex-start;gap:10px;margin:3px 0;padding:5px 8px;border-radius:9px;transition:background .15s}
+.chapter-body li.task:hover{background:var(--surface-2)}
+.chapter-body li.task.done .task-text{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb, var(--muted) 55%, transparent)}
+.chapter-body li.task .task-text{min-width:0}
+.chapter-body ul:has(>li.task){padding-left:0}
+
+/* ---------- 页脚 / 浮动控件 ---------- */
+.page-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 6px 0;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.page-footer a{color:var(--muted);text-decoration:none}
+.page-footer a:hover{color:var(--accent-strong)}
+.page-footer .dot{opacity:.5;margin:0 7px}
+.to-top{
+  position:fixed;right:26px;bottom:26px;z-index:150;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink-2);box-shadow:0 16px 36px -20px rgba(0,0,0,.5);
+  display:grid;place-items:center;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s, transform .2s, visibility .2s, color .15s, border-color .15s;
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{color:var(--accent-strong);border-color:color-mix(in srgb, var(--accent) 40%, var(--line))}
+.to-top svg{width:18px;height:18px}
+.toast{position:fixed;left:50%;bottom:30px;z-index:300;transform:translate(-50%, 14px);background:var(--ink);color:var(--bg);font-size:12.5px;padding:9px 17px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .22s, transform .22s;box-shadow:0 16px 40px -18px rgba(0,0,0,.55);max-width:calc(100vw - 40px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%, 0)}
+.nav-overlay{display:none}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:1180px){
+  .quick-nav{display:none}
+}
+@media (max-width:1024px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0;padding:0 22px}
+  main{max-width:none;padding:18px 0 96px}
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;z-index:260;width:min(336px, 88vw);height:100vh;padding:18px 18px 30px;
+    background:var(--bg);border-right:1px solid var(--line);transform:translateX(-104%);
+    transition:transform .28s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 80px rgba(0,0,0,.22);overflow-y:auto;
+  }
+  body.nav-open .sidebar{transform:none}
+  .drawer-head{display:flex}
+  .nav-overlay{display:block;position:fixed;inset:0;z-index:250;background:rgba(8,18,15,.45);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .25s, visibility .25s}
+  body.nav-open .nav-overlay{opacity:1;visibility:visible}
+  body.nav-open{overflow:hidden}
+  .header-inner{padding:0 20px;gap:12px}
+  .menu-btn{display:grid}
+  .hero{grid-template-columns:minmax(0,1fr);padding:clamp(26px, 5vw, 38px);gap:30px;border-radius:22px}
+  .hero h1{font-size:clamp(27px, 6vw, 36px)}
+  .lesson-grid{grid-template-columns:1fr 1fr;gap:9px}
+  .hero-stats{grid-template-columns:1fr 1fr;row-gap:14px}
+  .chapter{border-radius:18px;margin-bottom:18px}
+  .chapter h2{padding-right:56px}
+  .ghost-no{font-size:56px;top:-22px;right:-2px;opacity:.5}
+  .to-top{right:18px;bottom:18px;width:42px;height:42px}
+  .brand-sub{display:none}
+}
+@media (max-width:560px){
+  .layout{padding:0 14px}
+  .hero{padding:26px 22px 24px}
+  .hero-eyebrow{font-size:9.5px;letter-spacing:.18em}
+  .hero-lede{font-size:13.5px}
+  .hero-meta{margin:18px 0 22px}
+  .lesson-card{padding:11px 12px;gap:3px}
+  .lesson-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .lesson-card strong{font-size:12.5px;line-height:1.4}
+  .lesson-card span{font-size:10px;line-height:1.5}
+  .hero-stats{gap:12px;padding-top:18px}
+  .stat b{font-size:19px}
+  .chapter{padding:22px 18px 24px}
+  .chapter-toc{gap:6px;padding-bottom:16px;margin-bottom:20px}
+  .chapter-body{font-size:14.5px;line-height:1.9}
+  .chapter-body h3{font-size:17.5px;margin-top:32px}
+  .chapter h2{font-size:21.5px;padding-right:44px}
+  .ghost-no{font-size:44px;top:-14px}
+  .chip{font-size:11.5px;padding:3px 8px}
+  .table-wrap{margin-left:-2px;margin-right:-2px}
+  .code pre{font-size:12px;padding:15px}
+  .page-footer{flex-direction:column;align-items:flex-start}
+  .header-inner{padding:0 14px}
+  .brand-name{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+
+/* ---------- 打印 ---------- */
+@media print{
+  .site-header,.sidebar,.to-top,.toast,.progress,.nav-overlay,.hero-actions,.chapter-toc,.page-footer .print-hide{display:none!important}
+  body{background:#fff;color:#000}
+  .layout{display:block;padding:0;max-width:none}
+  main{padding:0;max-width:none}
+  .hero{background:#fff!important;color:#000!important;box-shadow:none;border:1px solid #bbb;border-radius:0;padding:0 0 18px;margin-bottom:18px}
+  .hero::before,.hero::after{display:none}
+  .hero h1{color:#000}
+  .hero-lede,.hero-meta span{color:#333}
+  .hero-meta span{border-color:#bbb}
+  .lesson-card{background:#fff;border-color:#ccc;color:#000}
+  .lesson-card strong,.lesson-card span,.lesson-no{color:#333}
+  .hero-stats{border-color:#ccc}
+  .stat b{color:#000}
+  .stat span{color:#555}
+  .chapter{border:0;box-shadow:none;padding:0;margin:0 0 24px;break-inside:auto}
+  .ghost-no{display:none}
+  .chapter h2{padding-right:0}
+  .code{break-inside:avoid}
+  .table-wrap{overflow:visible}
+  .h-anchor{display:none}
+  a{color:#000;text-decoration:none}
+}
+
+</style>
+</head>
+<body id="top">
+<a class="skip-link" href="#main">跳到正文</a>
+<div class="progress" id="progressBar" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开课程目录" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="brand" href="#top" aria-label="回到页面顶部">
+      <span class="logo" aria-hidden="true">AI</span>
+      <span class="brand-text">
+        <span class="brand-name">AI 应用课程笔记</span>
+        <span class="brand-sub">COURSE NOTES · CXT-UI</span>
+      </span>
+    </a>
+    <nav class="quick-nav" aria-label="快速跳转">
+      <a href="#一四次课程学习地图">学习地图</a><a href="#二第一次课常见-ai-工具的使用与功能">第一次课</a><a href="#三第二次课deepseek-apicodex-项目与-github-提交">第二次课</a><a href="#四第三次课githubai-笔记部署与-skills">第三次课</a><a href="#五第四次课ai-辅助复习与成果展示">第四次课</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="搜索笔记内容" title="搜索（按 /）">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/CXT-ui/ai-application-course-notes" target="_blank" rel="noopener noreferrer" aria-label="在 GitHub 查看仓库" title="GitHub 仓库">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.34 9.34 0 0 1 2.5-.34c.85 0 1.71.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.59.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>
+      </a>
+      <button class="icon-btn" id="themeBtn" aria-label="切换深色模式" title="深色模式">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.6 6.6 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="课程目录侧栏">
+    <div class="drawer-head">
+      <a class="brand" href="#top">
+        <span class="logo" aria-hidden="true">AI</span>
+        <span class="brand-text"><span class="brand-name">课程目录</span><span class="brand-sub">CXT-UI · NOTES</span></span>
+      </a>
+      <button class="icon-btn" id="navClose" aria-label="关闭课程目录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="side-title"><span>课程目录</span><span>4 LESSONS</span></div>
+    <div class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+      <input id="navSearch" type="search" placeholder="搜索章节或小节…" autocomplete="off" aria-label="搜索章节或小节">
+      <kbd>/</kbd>
+    </div>
+    <p class="search-status" id="searchStatus" role="status" aria-live="polite"></p>
+    <nav class="nav" id="sideNav" aria-label="课程目录"><div class="nav-group" data-chapter="使用说明"><div class="nav-row"><a class="nav-link" href="#使用说明" data-search="开始之前 使用说明 开始之前"><span class="nav-no">序</span><span class="nav-text">开始之前</span></a></div></div><div class="nav-group" data-chapter="一四次课程学习地图"><div class="nav-row"><a class="nav-link" href="#一四次课程学习地图" data-search="四次课程学习地图 四次课程学习地图 课程全景"><span class="nav-no">01</span><span class="nav-text">四次课程学习地图</span></a></div></div><div class="nav-group" data-chapter="二第一次课常见-ai-工具的使用与功能"><div class="nav-row"><a class="nav-link" href="#二第一次课常见-ai-工具的使用与功能" data-search="第一次课：ai 工具与提示词 第一次课：常见 ai 工具的使用与功能 第一次课"><span class="nav-no">02</span><span class="nav-text">第一次课：AI 工具与提示词</span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="展开第一次课：AI 工具与提示词的小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><ul class="nav-sub"><li><a href="#1-本课目标" data-search="本课目标 第一次课：ai 工具与提示词">本课目标</a></li><li><a href="#2-常见-ai-应用类型" data-search="常见 ai 应用类型 第一次课：ai 工具与提示词">常见 AI 应用类型</a></li><li><a href="#3-用通俗方式理解大语言模型" data-search="用通俗方式理解大语言模型 第一次课：ai 工具与提示词">用通俗方式理解大语言模型</a></li><li><a href="#4-一个实用的提示词公式" data-search="一个实用的提示词公式 第一次课：ai 工具与提示词">一个实用的提示词公式</a></li><li><a href="#5-使用-ai-的完整工作流" data-search="使用 ai 的完整工作流 第一次课：ai 工具与提示词">使用 AI 的完整工作流</a></li><li><a href="#6-课堂练习比较两种工具" data-search="课堂练习：比较两种工具 第一次课：ai 工具与提示词">课堂练习：比较两种工具</a></li><li><a href="#7-ai-使用的风险与边界" data-search="ai 使用的风险与边界 第一次课：ai 工具与提示词">AI 使用的风险与边界</a></li><li><a href="#8-第一次课作业" data-search="第一次课作业 第一次课：ai 工具与提示词">第一次课作业</a></li><li><a href="#9-本课要点" data-search="本课要点 第一次课：ai 工具与提示词">本课要点</a></li></ul></div><div class="nav-group" data-chapter="三第二次课deepseek-apicodex-项目与-github-提交"><div class="nav-row"><a class="nav-link" href="#三第二次课deepseek-apicodex-项目与-github-提交" data-search="第二次课：deepseek api 与 codex 第二次课：deepseek api、codex 项目与 github 提交 第二次课"><span class="nav-no">03</span><span class="nav-text">第二次课：DeepSeek API 与 Codex</span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="展开第二次课：DeepSeek API 与 Codex的小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><ul class="nav-sub"><li><a href="#1-本课目标_1" data-search="本课目标 第二次课：deepseek api 与 codex">本课目标</a></li><li><a href="#2-先分清几个工具" data-search="先分清几个工具 第二次课：deepseek api 与 codex">先分清几个工具</a></li><li><a href="#3-本课项目建议ai-学习卡片生成器" data-search="本课项目建议：ai 学习卡片生成器 第二次课：deepseek api 与 codex">本课项目建议：AI 学习卡片生成器</a></li><li><a href="#4-创建-deepseek-api-key" data-search="创建 deepseek api key 第二次课：deepseek api 与 codex">创建 DeepSeek API Key</a></li><li><a href="#5-在-codex-中创建项目" data-search="在 codex 中创建项目 第二次课：deepseek api 与 codex">在 Codex 中创建项目</a></li><li><a href="#6-可选用-python-最小测试-api" data-search="可选：用 python 最小测试 api 第二次课：deepseek api 与 codex">可选：用 Python 最小测试 API</a></li><li><a href="#7-用-git-记录第一个版本" data-search="用 git 记录第一个版本 第二次课：deepseek api 与 codex">用 Git 记录第一个版本</a></li><li><a href="#8-作业提交检查" data-search="作业提交检查 第二次课：deepseek api 与 codex">作业提交检查</a></li><li><a href="#9-常见问题" data-search="常见问题 第二次课：deepseek api 与 codex">常见问题</a></li><li><a href="#10-本课作业" data-search="本课作业 第二次课：deepseek api 与 codex">本课作业</a></li><li><a href="#11-本课要点" data-search="本课要点 第二次课：deepseek api 与 codex">本课要点</a></li></ul></div><div class="nav-group" data-chapter="四第三次课githubai-笔记部署与-skills"><div class="nav-row"><a class="nav-link" href="#四第三次课githubai-笔记部署与-skills" data-search="第三次课：github 与部署 第三次课：github、ai 笔记、部署与 skills 第三次课"><span class="nav-no">04</span><span class="nav-text">第三次课：GitHub 与部署</span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="展开第三次课：GitHub 与部署的小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><ul class="nav-sub"><li><a href="#1-本课目标_2" data-search="本课目标 第三次课：github 与部署">本课目标</a></li><li><a href="#2-github-基础" data-search="github 基础 第三次课：github 与部署">GitHub 基础</a></li><li><a href="#3-用分支完成一次小修改" data-search="用分支完成一次小修改 第三次课：github 与部署">用分支完成一次小修改</a></li><li><a href="#4-用-markdown-写-ai-应用笔记" data-search="用 markdown 写 ai 应用笔记 第三次课：github 与部署">用 Markdown 写 AI 应用笔记</a></li><li><a href="#5-上传笔记到-github" data-search="上传笔记到 github 第三次课：github 与部署">上传笔记到 GitHub</a></li><li><a href="#6-部署为可访问的网页" data-search="部署为可访问的网页 第三次课：github 与部署">部署为可访问的网页</a></li><li><a href="#7-什么是-skill" data-search="什么是 skill 第三次课：github 与部署">什么是 Skill</a></li><li><a href="#8-示例课程笔记整理-skill" data-search="示例：课程笔记整理 skill 第三次课：github 与部署">示例：课程笔记整理 Skill</a></li><li><a href="#9-第三次课作业" data-search="第三次课作业 第三次课：github 与部署">第三次课作业</a></li><li><a href="#10-本课要点" data-search="本课要点 第三次课：github 与部署">本课要点</a></li></ul></div><div class="nav-group" data-chapter="五第四次课ai-辅助复习与成果展示"><div class="nav-row"><a class="nav-link" href="#五第四次课ai-辅助复习与成果展示" data-search="第四次课：复习与展示 第四次课：ai 辅助复习与成果展示 第四次课"><span class="nav-no">05</span><span class="nav-text">第四次课：复习与展示</span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="展开第四次课：复习与展示的小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><ul class="nav-sub"><li><a href="#1-本课目标_3" data-search="本课目标 第四次课：复习与展示">本课目标</a></li><li><a href="#2-整理复习内容" data-search="整理复习内容 第四次课：复习与展示">整理复习内容</a></li><li><a href="#3-制作简短成果展示" data-search="制作简短成果展示 第四次课：复习与展示">制作简短成果展示</a></li><li><a href="#4-第四次课作业" data-search="第四次课作业 第四次课：复习与展示">第四次课作业</a></li><li><a href="#5-本课要点" data-search="本课要点 第四次课：复习与展示">本课要点</a></li></ul></div><div class="nav-group" data-chapter="六常用提示词模板"><div class="nav-row"><a class="nav-link" href="#六常用提示词模板" data-search="常用提示词模板 常用提示词模板 提示词工具箱"><span class="nav-no">06</span><span class="nav-text">常用提示词模板</span></a><button type="button" class="nav-toggle" aria-expanded="false" aria-label="展开常用提示词模板的小节"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div><ul class="nav-sub"><li><a href="#1-解释概念" data-search="解释概念 常用提示词模板">解释概念</a></li><li><a href="#2-整理课程笔记" data-search="整理课程笔记 常用提示词模板">整理课程笔记</a></li><li><a href="#3-让-codex-修改项目" data-search="让 codex 修改项目 常用提示词模板">让 Codex 修改项目</a></li><li><a href="#4-解释报错" data-search="解释报错 常用提示词模板">解释报错</a></li><li><a href="#5-生成提交信息" data-search="生成提交信息 常用提示词模板">生成提交信息</a></li></ul></div><div class="nav-group" data-chapter="七术语速查"><div class="nav-row"><a class="nav-link" href="#七术语速查" data-search="术语速查 术语速查 术语速查"><span class="nav-no">07</span><span class="nav-text">术语速查</span></a></div></div><div class="nav-group" data-chapter="八每课复盘模板"><div class="nav-row"><a class="nav-link" href="#八每课复盘模板" data-search="每课复盘模板 每课复盘模板 复盘模板"><span class="nav-no">08</span><span class="nav-text">每课复盘模板</span></a></div></div><div class="nav-group" data-chapter="九参考资料"><div class="nav-row"><a class="nav-link" href="#九参考资料" data-search="参考资料 参考资料 延伸阅读"><span class="nav-no">09</span><span class="nav-text">参考资料</span></a></div></div></nav>
+    <div class="side-tools" aria-label="正文字号">
+      <span class="size-label">字号</span>
+      <button class="size-btn" id="fontMinus" aria-label="减小正文字号">A−</button>
+      <button class="size-btn" id="fontPlus" aria-label="增大正文字号">A+</button>
+      <button class="size-btn" id="fontReset" aria-label="恢复默认字号" title="恢复默认字号">↺</button>
+    </div>
+    <div class="side-links">
+      <a href="https://github.com/CXT-ui/ai-application-course-notes" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+      <span>·</span>
+      <span>按 / 快速搜索</span>
+    </div>
+  </aside>
+
+  <div class="nav-overlay" id="navOverlay" aria-hidden="true"></div>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="heroTitle"><div class="hero-main"><p class="hero-eyebrow">AI Application · Course Notes</p><h1 id="heroTitle">人工智能应用课程学习笔记</h1><p class="hero-lede">从“会使用 AI”走向“能用 AI、Codex 和 GitHub 完成并发布一个小项目”。</p><div class="hero-meta"><span>适用对象 · 刚开始接触人工智能工具、API、编程助手和 GitHub 的学习者。</span><span>整理日期 · 2026-12-07</span><span>在线阅读 · 无需登录</span></div><div class="hero-actions"><a class="btn btn-primary" href="#使用说明">开始阅读 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="https://github.com/CXT-ui/ai-application-course-notes" target="_blank" rel="noopener noreferrer">GitHub 仓库 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></div></div><div class="lesson-grid"><a class="lesson-card" href="#二第一次课常见-ai-工具的使用与功能"><span class="lesson-no">LESSON 01</span><strong>工具与提示词</strong><span>选对工具 · 写清指令 · 核验结果</span></a><a class="lesson-card" href="#三第二次课deepseek-apicodex-项目与-github-提交"><span class="lesson-no">LESSON 02</span><strong>DeepSeek API + Codex</strong><span>做出第一个能运行的小项目</span></a><a class="lesson-card" href="#四第三次课githubai-笔记部署与-skills"><span class="lesson-no">LESSON 03</span><strong>GitHub 与部署</strong><span>发布笔记，沉淀可复用 Skills</span></a><a class="lesson-card" href="#五第四次课ai-辅助复习与成果展示"><span class="lesson-no">LESSON 04</span><strong>复习与展示</strong><span>整理提纲，完成 3 分钟成果展示</span></a></div><div class="hero-stats"><div class="stat"><b>4</b><span>次课程</span></div><div class="stat"><b>9</b><span>个章节</span></div><div class="stat"><b>40</b><span>段代码与提示词</span></div><div class="stat"><b>20<small>min</small></b><span>预计阅读</span></div></div></section>
+    <section class="chapter"><header class="chapter-head"><p class="kicker">开始之前</p><h2 id="使用说明">使用说明<a class="h-anchor" href="#使用说明" aria-label="复制本节链接" title="复制链接">&#182;</a></h2></header><div class="chapter-body"><p>这份笔记按照四次课程组织。前三次课程已经展开；第四次课根据现有课程内容，整理为难度较低的“AI 辅助复习与成果展示”。</p>
+<p>你提到的“APT”在 DeepSeek、Codex 和项目创建的语境下，最可能是指 <strong>API</strong>，所以下文按“创建 DeepSeek API Key，并让项目调用 DeepSeek API”来理解。如果课程中的 APT 是另一个专有名词，可以把课堂说明发给我，我再调整。</p>
+<p>学习时建议遵守三个原则：</p>
+<ol>
+<li><strong>先完成，再优化。</strong> 先做能运行的最小版本，再增加功能和美化界面。</li>
+<li><strong>AI 负责生成初稿，人负责判断和验收。</strong> 对事实、隐私、代码安全和最终结果进行人工检查。</li>
+<li><strong>每一步都留下证据。</strong> 截图、提交记录、运行结果和发布链接都可以作为课程作业材料。</li>
+</ol>
+<hr /></div></section>
+<section class="chapter"><header class="chapter-head"><span class="ghost-no" aria-hidden="true">01</span><p class="kicker">课程全景</p><h2 id="一四次课程学习地图">四次课程学习地图<a class="h-anchor" href="#一四次课程学习地图" aria-label="复制本节链接" title="复制链接">&#182;</a></h2></header><div class="chapter-body"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>课次</th>
+<th>核心主题</th>
+<th>学完后应当能够</th>
+<th>建议产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 次</td>
+<td>常见 AI 工具、功能与提示词</td>
+<td>根据任务选择工具，写出清晰提示词，并检查 AI 输出</td>
+<td>一份 AI 工具对比卡和优化后的提示词</td>
+</tr>
+<tr>
+<td>第 2 次</td>
+<td>DeepSeek API、Codex、GitHub 提交</td>
+<td>创建一个小项目，在 Codex 中完成修改和测试，并把代码提交到 GitHub</td>
+<td>一个可运行的小项目和一个 GitHub 仓库</td>
+</tr>
+<tr>
+<td>第 3 次</td>
+<td>GitHub 协作、AI 笔记、部署、Skills</td>
+<td>整理并发布课程笔记，使用分支和提交记录管理版本，创建一个可复用的技能</td>
+<td>一个可访问的笔记页面和一个自定义 Skill</td>
+</tr>
+<tr>
+<td>第 4 次</td>
+<td>AI 辅助复习与成果展示</td>
+<td>用 AI 整理复习材料，检查并展示前三次课程成果</td>
+<td>复习提纲、学习卡片、简短演示和最终仓库</td>
+</tr>
+</tbody>
+</table></div>
+<p>本课程的主线可以概括为：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">认识工具 -&gt; 写好指令 -&gt; 做出项目 -&gt; 管理版本 -&gt; 整理发布 -&gt; 展示成果
+</code></pre></div>
+<hr /></div></section>
+<section class="chapter"><header class="chapter-head"><span class="ghost-no" aria-hidden="true">02</span><p class="kicker">第一次课</p><h2 id="二第一次课常见-ai-工具的使用与功能">第一次课：常见 AI 工具的使用与功能<a class="h-anchor" href="#二第一次课常见-ai-工具的使用与功能" aria-label="复制本节链接" title="复制链接">&#182;</a></h2></header><nav class="chapter-toc" aria-label="本章小节"><span class="toc-label">本章小节</span><div class="toc-chips"><a class="chip" href="#1-本课目标">本课目标</a><a class="chip" href="#2-常见-ai-应用类型">常见 AI 应用类型</a><a class="chip" href="#3-用通俗方式理解大语言模型">用通俗方式理解大语言模型</a><a class="chip" href="#4-一个实用的提示词公式">一个实用的提示词公式</a><a class="chip" href="#5-使用-ai-的完整工作流">使用 AI 的完整工作流</a><a class="chip" href="#6-课堂练习比较两种工具">课堂练习：比较两种工具</a><a class="chip" href="#7-ai-使用的风险与边界">AI 使用的风险与边界</a><a class="chip" href="#8-第一次课作业">第一次课作业</a><a class="chip" href="#9-本课要点">本课要点</a></div></nav><div class="chapter-body"><h3 id="1-本课目标">1. 本课目标<a class="h-anchor" href="#1-本课目标" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>第一次课重点不是记住所有软件名称，而是建立一个判断框架：</p>
+<ol>
+<li>什么任务适合交给 AI？</li>
+<li>不同 AI 工具分别擅长什么？</li>
+<li>怎样把需求说清楚？</li>
+<li>怎样判断结果能不能用？</li>
+<li>哪些内容不能直接交给 AI？</li>
+</ol>
+<h3 id="2-常见-ai-应用类型">2. 常见 AI 应用类型<a class="h-anchor" href="#2-常见-ai-应用类型" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>常见代表</th>
+<th>适合做什么</th>
+<th>主要限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通用对话 AI</td>
+<td>ChatGPT、DeepSeek 等</td>
+<td>解释概念、整理资料、写作、翻译、头脑风暴</td>
+<td>可能生成不准确内容，需要核验</td>
+</tr>
+<tr>
+<td>编程助手</td>
+<td>Codex 等</td>
+<td>阅读项目、编写代码、修改文件、运行测试、解释报错</td>
+<td>需要清晰需求、版本管理和人工验收</td>
+</tr>
+<tr>
+<td>搜索与研究工具</td>
+<td>带联网能力的 AI 搜索产品</td>
+<td>查找资料、比较来源、总结网页</td>
+<td>要检查来源日期、权威性和原文</td>
+</tr>
+<tr>
+<td>图像生成工具</td>
+<td>各类文生图、修图工具</td>
+<td>海报、插画、封面、风格图</td>
+<td>文字、细节、版权和一致性需要检查</td>
+</tr>
+<tr>
+<td>文档与办公助手</td>
+<td>文档、表格、演示软件中的 AI 功能</td>
+<td>摘要、改写、表格公式、幻灯片初稿</td>
+<td>容易格式混乱，重要数字需要复核</td>
+</tr>
+<tr>
+<td>音视频工具</td>
+<td>语音识别、配音、字幕、视频生成</td>
+<td>转写、配音、字幕、短视频素材</td>
+<td>口型、版权、音质和准确性需要检查</td>
+</tr>
+<tr>
+<td>自动化工具</td>
+<td>工作流平台、脚本与 Agent 工具</td>
+<td>连接多个步骤，批量处理重复任务</td>
+<td>流程越复杂，出错后越难定位</td>
+</tr>
+</tbody>
+</table></div>
+<p>选择工具时可以问自己四个问题：</p>
+<ul>
+<li>任务是文字、代码、图片、音频，还是多步骤流程？</li>
+<li>是否需要联网和最新资料？</li>
+<li>是否包含隐私、账号、公司内部数据或未公开文件？</li>
+<li>最终由人使用，还是要接入一个软件系统自动运行？</li>
+</ul>
+<p>工具的具体功能和可用范围会随账号、地区和版本变化，以当前产品页面和官方文档为准。</p>
+<h3 id="3-用通俗方式理解大语言模型">3. 用通俗方式理解大语言模型<a class="h-anchor" href="#3-用通俗方式理解大语言模型" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>大语言模型可以理解为一个经过大量文本训练、擅长根据上下文生成内容的系统。它不是把所有答案原封不动地存进数据库，也不会天然知道所有最新事实。</p>
+<p>几个重要特点：</p>
+<ul>
+<li><strong>依赖上下文。</strong> 你给的材料、限制和例子越清楚，输出通常越贴近需求。</li>
+<li><strong>可能“一本正经地出错”。</strong> 这种看起来合理但事实错误的内容通常称为“幻觉”。</li>
+<li><strong>输出受表达影响。</strong> 同一个任务换一种提问方式，结果可能明显不同。</li>
+<li><strong>擅长生成初稿。</strong> 总结、改写、分类、比较和提出方案通常比“直接给出唯一正确答案”更可靠。</li>
+<li><strong>需要验收。</strong> 涉及事实、数字、法律、医疗、财务或代码安全时，必须人工复核。</li>
+</ul>
+<h3 id="4-一个实用的提示词公式">4. 一个实用的提示词公式<a class="h-anchor" href="#4-一个实用的提示词公式" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>推荐使用：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">角色 + 任务 + 背景 + 输入材料 + 限制条件 + 输出格式 + 验收标准
+</code></pre></div>
+<p>不需要每次都写满七项，但信息越关键，越应该明确。</p>
+<h4 id="不清晰的提示词">不清晰的提示词</h4>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">帮我介绍一下人工智能。
+</code></pre></div>
+<p>问题：没有说明面向谁、多长、重点是什么、用来做什么。</p>
+<h4 id="更清晰的提示词">更清晰的提示词</h4>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">你是一名面向大学新生的课程助教。
+
+请写一段“人工智能应用”导论，帮助从未接触过 AI 的同学理解：
+1. AI 能做什么；
+2. 大语言模型的基本工作方式；
+3. 使用 AI 时最重要的三个风险。
+
+要求：
+- 控制在 500 字以内；
+- 每个概念配一个日常例子；
+- 不使用夸张宣传；
+- 最后给出 3 道复习题和答案。
+
+如果信息不足，不要编造，先列出需要补充的问题。
+</code></pre></div>
+<h4 id="让-ai-自我检查">让 AI 自我检查</h4>
+<p>得到初稿后，可以继续追问：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">请按照以下标准检查你刚才的回答：
+1. 是否有未经证实的数字或结论；
+2. 是否有概念混淆；
+3. 是否有不适合初学者的术语；
+4. 是否满足字数和格式要求。
+
+先列出问题，再给出修订版。
+</code></pre></div>
+<h3 id="5-使用-ai-的完整工作流">5. 使用 AI 的完整工作流<a class="h-anchor" href="#5-使用-ai-的完整工作流" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">明确任务
+  -&gt; 提供必要背景
+  -&gt; 获取初稿
+  -&gt; 要求 AI 自检
+  -&gt; 人工核对事实和格式
+  -&gt; 加入自己的判断
+  -&gt; 保存最终版本
+</code></pre></div>
+<p>不要把“AI 回答得很流畅”当作“内容一定正确”。可信程度取决于来源、可验证性和你的任务风险。</p>
+<h3 id="6-课堂练习比较两种工具">6. 课堂练习：比较两种工具<a class="h-anchor" href="#6-课堂练习比较两种工具" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>选择同一个任务，例如“向初学者解释什么是 API”，分别交给 DeepSeek 和 ChatGPT，再用下面的表比较：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>比较项</th>
+<th>工具 A</th>
+<th>工具 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是否容易理解</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>例子是否准确</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>是否遗漏关键限制</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>输出是否方便直接使用</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>需要人工修改的地方</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>更适合什么场景</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>比较后得到的结论比单纯评价“哪个更强”更有价值，因为工具选择取决于任务、材料、账号和验证成本。</p>
+<h3 id="7-ai-使用的风险与边界">7. AI 使用的风险与边界<a class="h-anchor" href="#7-ai-使用的风险与边界" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<h4 id="隐私">隐私</h4>
+<p>不要直接上传身份证号、银行卡、密码、私人聊天记录、公司内部资料或他人的敏感信息。确需处理时，应先脱敏，并确认平台的数据使用规则。</p>
+<h4 id="事实准确性">事实准确性</h4>
+<p>对日期、价格、政策、论文引用、统计数字和产品功能，要回到原始来源核验。</p>
+<h4 id="版权和学术规范">版权和学术规范</h4>
+<ul>
+<li>不把 AI 生成内容直接冒充为完全由自己完成的原创成果；</li>
+<li>遵守课程对 AI 使用的说明；</li>
+<li>引用他人内容时注明来源；</li>
+<li>使用图片、字体、音乐和数据集时检查授权。</li>
+</ul>
+<h4 id="偏见与公平性">偏见与公平性</h4>
+<p>AI 可能重复训练数据中的刻板印象。涉及人群、性别、地域、职业等描述时，要检查是否存在不当概括。</p>
+<h4 id="过度依赖">过度依赖</h4>
+<p>可以要求 AI 解释“为什么”，而不是只索取“答案”。长期来看，能够判断和修改输出比单纯复制更重要。</p>
+<h3 id="8-第一次课作业">8. 第一次课作业<a class="h-anchor" href="#8-第一次课作业" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>任选一个实际任务，完成下面四部分：</p>
+<ol>
+<li>写一个包含角色、任务、背景、限制和输出格式的提示词；</li>
+<li>至少进行一次追问和一次修订；</li>
+<li>用可靠来源核对一个事实；</li>
+<li>写一段 100 字左右的复盘，说明 AI 哪些地方有帮助、哪些地方需要自己修改。</li>
+</ol>
+<p>可选题：</p>
+<ul>
+<li>把一篇长文章整理成一页学习卡片；</li>
+<li>让 AI 为一场 5 分钟分享设计提纲；</li>
+<li>比较两个 AI 工具对同一问题的回答；</li>
+<li>让 AI 纠正一段文字中的逻辑和表达问题。</li>
+</ul>
+<h3 id="9-本课要点">9. 本课要点<a class="h-anchor" href="#9-本课要点" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<ul>
+<li>工具不同，适合的任务也不同。</li>
+<li>提示词的关键是把背景、限制和验收标准说清楚。</li>
+<li>AI 更适合生成初稿，不适合未经检查地代替最终判断。</li>
+<li>事实核验、隐私保护和版权意识是 AI 应用能力的一部分。</li>
+</ul>
+<hr /></div></section>
+<section class="chapter"><header class="chapter-head"><span class="ghost-no" aria-hidden="true">03</span><p class="kicker">第二次课</p><h2 id="三第二次课deepseek-apicodex-项目与-github-提交">第二次课：DeepSeek API、Codex 项目与 GitHub 提交<a class="h-anchor" href="#三第二次课deepseek-apicodex-项目与-github-提交" aria-label="复制本节链接" title="复制链接">&#182;</a></h2></header><nav class="chapter-toc" aria-label="本章小节"><span class="toc-label">本章小节</span><div class="toc-chips"><a class="chip" href="#1-本课目标_1">本课目标</a><a class="chip" href="#2-先分清几个工具">先分清几个工具</a><a class="chip" href="#3-本课项目建议ai-学习卡片生成器">本课项目建议：AI 学习卡片生成器</a><a class="chip" href="#4-创建-deepseek-api-key">创建 DeepSeek API Key</a><a class="chip" href="#5-在-codex-中创建项目">在 Codex 中创建项目</a><a class="chip" href="#6-可选用-python-最小测试-api">可选：用 Python 最小测试 API</a><a class="chip" href="#7-用-git-记录第一个版本">用 Git 记录第一个版本</a><a class="chip" href="#8-作业提交检查">作业提交检查</a><a class="chip" href="#9-常见问题">常见问题</a><a class="chip" href="#10-本课作业">本课作业</a><a class="chip" href="#11-本课要点">本课要点</a></div></nav><div class="chapter-body"><h3 id="1-本课目标_1">1. 本课目标<a class="h-anchor" href="#1-本课目标_1" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>完成第一次课的学习后，第二次课开始进入“动手做项目”：</p>
+<ol>
+<li>理解网页版 AI、API 和编程助手的区别；</li>
+<li>在 DeepSeek 平台创建一个 API Key；</li>
+<li>在 Codex 中创建一个简单项目；</li>
+<li>用 Git 记录版本，并把项目提交到 GitHub；</li>
+<li>养成不泄露 API Key 的习惯。</li>
+</ol>
+<h3 id="2-先分清几个工具">2. 先分清几个工具<a class="h-anchor" href="#2-先分清几个工具" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>在本课中的角色</th>
+<th>关键理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek 网页端</td>
+<td>直接与 AI 对话</td>
+<td>适合提问、写作和整理，不一定需要写代码</td>
+</tr>
+<tr>
+<td>DeepSeek API</td>
+<td>让程序调用 DeepSeek 模型</td>
+<td>API 是程序之间的接口，不是一个新的聊天软件</td>
+</tr>
+<tr>
+<td>API Key</td>
+<td>调用 API 时使用的身份凭证</td>
+<td>类似专用密码，不能公开，不能提交到 GitHub</td>
+</tr>
+<tr>
+<td>ChatGPT</td>
+<td>通用 AI 助手</td>
+<td>可用于讨论需求、解释概念、检查方案和修改文案</td>
+</tr>
+<tr>
+<td>Codex</td>
+<td>编程智能体</td>
+<td>可以阅读项目文件、修改代码、运行命令并解释结果</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>本地版本管理工具</td>
+<td>记录每次修改，便于回退和比较</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>代码托管与协作平台</td>
+<td>保存远程仓库，支持提交、分支、协作和网页发布</td>
+</tr>
+</tbody>
+</table></div>
+<p>可以这样理解三者之间的配合：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">用户使用网页
+    -&gt; 你的程序后端
+    -&gt; 调用 DeepSeek API
+    -&gt; 返回 AI 生成结果
+
+ChatGPT / Codex
+    -&gt; 帮助设计、编写和调试程序
+
+Git
+    -&gt; 在本地记录版本
+
+GitHub
+    -&gt; 保存远程版本并提交作业
+</code></pre></div>
+<p><strong>不要把 DeepSeek API Key 当成 ChatGPT 或 Codex 的登录账号。</strong> 在本项目的推荐流程中，DeepSeek API 用于让你的程序获得模型能力，ChatGPT 和 Codex 用于学习和开发。如果课堂使用某个具体集成工具把 DeepSeek 配置为后端模型，应以该工具的官方接入说明和老师提供的步骤为准。</p>
+<h3 id="3-本课项目建议ai-学习卡片生成器">3. 本课项目建议：AI 学习卡片生成器<a class="h-anchor" href="#3-本课项目建议ai-学习卡片生成器" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>为了控制难度，项目只做一个核心功能：</p>
+<blockquote>
+<p>用户输入一个学习主题，应用生成一张结构化学习卡片。</p>
+</blockquote>
+<p>学习卡片可以包含：</p>
+<ul>
+<li>一句话解释；</li>
+<li>三个关键知识点；</li>
+<li>一个生活例子；</li>
+<li>一个常见误区；</li>
+<li>一道自测题和答案。</li>
+</ul>
+<p>第一版可以先用固定示例内容，确认页面结构后，再接入 DeepSeek API。这样可以把“页面开发”和“API 调试”分开，出错时更容易定位。</p>
+<h4 id="最小可用版本的范围">最小可用版本的范围</h4>
+<p>必须有：</p>
+<ul>
+<li>一个主题输入框；</li>
+<li>一个“生成”按钮；</li>
+<li>一个结果展示区域；</li>
+<li>加载、成功和错误提示；</li>
+<li>一份说明项目用途和运行方式的 README。</li>
+</ul>
+<p>暂时不做：</p>
+<ul>
+<li>用户注册和登录；</li>
+<li>数据库；</li>
+<li>支付；</li>
+<li>复杂权限；</li>
+<li>多模型切换。</li>
+</ul>
+<h4 id="验收标准">验收标准</h4>
+<ul>
+<li>输入空内容时有提示；</li>
+<li>正常输入时能显示结果；</li>
+<li>网络或密钥出错时，页面不会直接崩溃；</li>
+<li>API Key 不出现在代码、截图和 Git 历史中；</li>
+<li>别人阅读 README 后能知道项目做什么、怎样运行。</li>
+</ul>
+<h3 id="4-创建-deepseek-api-key">4. 创建 DeepSeek API Key<a class="h-anchor" href="#4-创建-deepseek-api-key" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>可参考 DeepSeek 官方 API 文档中的“首次调用 API”页面：</p>
+<ul>
+<li>API Key 管理页：<a href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">https://platform.deepseek.com/api_keys</a></li>
+<li>快速开始：<a href="https://api-docs.deepseek.com/zh-cn/quick_start/your_first_api_call.md" target="_blank" rel="noopener noreferrer">https://api-docs.deepseek.com/zh-cn/quick_start/your_first_api_call.md</a></li>
+</ul>
+<p>一般流程是：</p>
+<ol>
+<li>登录 DeepSeek 开放平台；</li>
+<li>找到 API Key 管理页面；</li>
+<li>创建一个只用于课程实验的 Key；</li>
+<li>立即把 Key 保存在安全位置；</li>
+<li>不在课堂群、截图、网页源代码或 GitHub 中公开；</li>
+<li>课程结束后删除不再使用的 Key。</li>
+</ol>
+<p>如果平台要求充值或实名认证，应按照平台当前规则操作，并先确认自己是否真的需要正式调用 API。很多课堂演示可以先使用模拟数据完成。</p>
+<h4 id="api-key-安全规则">API Key 安全规则</h4>
+<ul>
+<li>API Key 只放在本地环境变量或服务器的安全配置中。</li>
+<li>不把 Key 写在 HTML、JavaScript 前端代码中。</li>
+<li>不把 <code>.env</code> 文件提交到 GitHub。</li>
+<li>不把包含 Key 的终端截图发给别人。</li>
+<li>怀疑泄露时，立即在平台删除或重新生成。</li>
+<li>项目仓库中只提供 <code>.env.example</code>，里面写变量名，不写真实值。</li>
+</ul>
+<p><code>.env.example</code> 可以写成：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">DEEPSEEK_API_KEY=your_api_key_here
+</code></pre></div>
+<p><code>.gitignore</code> 至少应包含：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+</code></pre></div>
+<h3 id="5-在-codex-中创建项目">5. 在 Codex 中创建项目<a class="h-anchor" href="#5-在-codex-中创建项目" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>建议先在桌面创建一个独立文件夹，例如：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">ai-learning-card/
+</code></pre></div>
+<p>然后用 Codex 打开这个文件夹。第一次提示时，可以先要求 Codex 检查环境和给出计划，不要一次要求做完所有功能。</p>
+<h4 id="提示词-1检查与规划">提示词 1：检查与规划</h4>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">先检查当前文件夹里有哪些文件，并判断这里是否为空项目。
+
+我想制作一个面向初学者的“AI 学习卡片生成器”：
+- 输入一个学习主题；
+- 点击按钮后显示学习卡片；
+- 第一版先使用模拟数据，不接入真实 API；
+- 界面简洁，适合在电脑和手机上查看；
+- 代码中不能出现真实 API Key。
+
+请先给我一个最小实现计划，列出技术方案、需要创建的文件、运行方式和验收标准。
+这一轮只做规划，不修改文件。
+</code></pre></div>
+<h4 id="提示词-2实现第一版">提示词 2：实现第一版</h4>
+<p>确认计划合理后，再发送：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">按照刚才确认的计划实现第一版。
+
+要求：
+1. 先完成输入、按钮、结果展示和模拟数据；
+2. 保持依赖尽可能少；
+3. 对空输入和生成过程给出提示；
+4. 完成后运行项目并告诉我访问地址；
+5. 如果出现错误，先定位原因再修复；
+6. 最后解释每个主要文件的作用。
+</code></pre></div>
+<h4 id="提示词-3接入-api">提示词 3：接入 API</h4>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">现在准备接入 DeepSeek API，但不要让我把真实 Key 写进代码。
+
+请：
+1. 使用环境变量 DEEPSEEK_API_KEY；
+2. 把 API 调用放在后端，避免浏览器直接暴露 Key；
+3. 增加超时、错误提示和基础输入校验；
+4. 提供 .env.example；
+5. 确认 .env 已加入 .gitignore；
+6. 修改 README，写明配置和运行步骤。
+
+修改前先说明你会改动哪些文件。
+</code></pre></div>
+<p>Codex 完成修改后，不要只看它说“已完成”。还要自己打开页面、输入内容并测试错误场景。</p>
+<h3 id="6-可选用-python-最小测试-api">6. 可选：用 Python 最小测试 API<a class="h-anchor" href="#6-可选用-python-最小测试-api" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>如果课程要求先验证 API 是否能正常工作，可以在安全环境中运行一个最小示例。DeepSeek 官方文档说明 Base URL 为 <code>https://api.deepseek.com</code>，模型名当前示例包括 <code>deepseek-flash</code> 和 <code>deepseek-v4-pro</code>。模型名可能更新，应以官方文档为准。</p>
+<p>安装 OpenAI Python SDK：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">PowerShell</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">pip install openai
+</code></pre></div>
+<p>在 PowerShell 中临时设置环境变量：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">PowerShell</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">$env:DEEPSEEK_API_KEY = &quot;你的 Key&quot;
+</code></pre></div>
+<p>最小调用示例：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">Python</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-python">import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ.get(&quot;DEEPSEEK_API_KEY&quot;),
+    base_url=&quot;https://api.deepseek.com&quot;,
+)
+
+response = client.chat.completions.create(
+    model=&quot;deepseek-flash&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;你是一名简洁、准确的学习助教。&quot;},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;用三句话解释什么是 API。&quot;},
+    ],
+    stream=False,
+)
+
+print(response.choices[0].message.content)
+</code></pre></div>
+<p>检查结果：</p>
+<ul>
+<li>第 1 步只验证环境变量是否设置成功，不输出完整 Key；</li>
+<li>第 2 步再运行 API 调用；</li>
+<li>如果失败，检查 Key、余额、模型名、网络和请求格式；</li>
+<li>不要把完整报错连同密钥一起发到公开群聊。</li>
+</ul>
+<p>网页项目不能让浏览器直接携带 API Key 请求 DeepSeek。推荐结构是：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">浏览器 -&gt; 自己的后端接口 -&gt; DeepSeek API
+</code></pre></div>
+<p>如果课程只做静态网页，可以继续使用模拟数据，把 API 接入作为扩展任务。</p>
+<h3 id="7-用-git-记录第一个版本">7. 用 Git 记录第一个版本<a class="h-anchor" href="#7-用-git-记录第一个版本" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>先确认 Git 已安装：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">PowerShell</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">git --version
+</code></pre></div>
+<p>第一次使用 Git 时，设置提交者信息：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">PowerShell</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">git config --global user.name &quot;你的名字&quot;
+git config --global user.email &quot;你的 GitHub 邮箱&quot;
+</code></pre></div>
+<p>在项目文件夹中检查状态并创建第一次提交：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">PowerShell</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">git status
+git add .
+git commit -m &quot;feat: 创建 AI 学习卡片项目&quot;
+</code></pre></div>
+<p>在 GitHub 上创建一个空仓库，不要额外初始化 README。然后复制仓库地址，在本地执行：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">PowerShell</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">git branch -M main
+git remote add origin 你的仓库地址
+git push -u origin main
+</code></pre></div>
+<p>以后修改并再次提交时，通常只需要：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">PowerShell</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">git status
+git add .
+git commit -m &quot;说明这次改了什么&quot;
+git push
+</code></pre></div>
+<p>提交信息建议描述结果，例如：</p>
+<ul>
+<li><code>feat: 增加学习卡片输入框</code></li>
+<li><code>fix: 修复空输入时的错误</code></li>
+<li><code>docs: 补充项目运行说明</code></li>
+<li><code>style: 优化手机端布局</code></li>
+</ul>
+<h3 id="8-作业提交检查">8. 作业提交检查<a class="h-anchor" href="#8-作业提交检查" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>提交 GitHub 链接前，逐项检查：</p>
+<ul>
+<li class="task"><input aria-label="仓库可以公开访问，老师已加入协作成员（如需要）；" class="task-check" type="checkbox" /><span class="task-text">仓库可以公开访问，老师已加入协作成员（如需要）；</span></li>
+<li class="task"><input aria-label="README 包含姓名、学号、项目名称、用途和运行方法；" class="task-check" type="checkbox" /><span class="task-text">README 包含姓名、学号、项目名称、用途和运行方法；</span></li>
+<li class="task"><input aria-label="项目至少有一次清晰的提交记录；" class="task-check" type="checkbox" /><span class="task-text">项目至少有一次清晰的提交记录；</span></li>
+<li class="task"><input aria-label="页面能正常打开，主要功能可以演示；" class="task-check" type="checkbox" /><span class="task-text">页面能正常打开，主要功能可以演示；</span></li>
+<li class="task"><input aria-label="待办事项" class="task-check" type="checkbox" /><span class="task-text"></span><code>.env</code> 和真实 API Key 没有被提交；</li>
+<li class="task"><input aria-label="截图或演示视频中没有暴露密钥；" class="task-check" type="checkbox" /><span class="task-text">截图或演示视频中没有暴露密钥；</span></li>
+<li class="task"><input aria-label="已知问题写在 README 或单独的说明中；" class="task-check" type="checkbox" /><span class="task-text">已知问题写在 README 或单独的说明中；</span></li>
+<li class="task"><input aria-label="提交的是最终版本，不是临时测试文件。" class="task-check" type="checkbox" /><span class="task-text">提交的是最终版本，不是临时测试文件。</span></li>
+</ul>
+<h3 id="9-常见问题">9. 常见问题<a class="h-anchor" href="#9-常见问题" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>可能原因</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git</code> 命令不存在</td>
+<td>未安装 Git 或未加入 PATH</td>
+<td>安装 Git，重新打开终端后用 <code>git --version</code> 检查</td>
+</tr>
+<tr>
+<td><code>git push</code> 被拒绝</td>
+<td>没有登录、没有权限或远程已有新提交</td>
+<td>按提示完成认证；先执行 <code>git pull</code>；不要直接强制推送</td>
+</tr>
+<tr>
+<td>页面打开但内容为空</td>
+<td>文件路径、脚本加载或前端报错</td>
+<td>打开浏览器开发者工具查看错误，再让 Codex 定位</td>
+</tr>
+<tr>
+<td>API 返回 401</td>
+<td>Key 缺失、错误或已失效</td>
+<td>检查环境变量和平台中的 Key 状态</td>
+</tr>
+<tr>
+<td>API 返回 429</td>
+<td>请求过多或额度限制</td>
+<td>暂停请求，检查平台用量和限制说明</td>
+</tr>
+<tr>
+<td>密钥显示在网页源代码中</td>
+<td>前端直接调用 API</td>
+<td>改为后端调用，删除并重新生成已泄露的 Key</td>
+</tr>
+<tr>
+<td>提交后缺少文件</td>
+<td><code>.gitignore</code> 排除了关键文件，或未执行 <code>git add</code></td>
+<td>用 <code>git status</code> 查看，再重新添加</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="10-本课作业">10. 本课作业<a class="h-anchor" href="#10-本课作业" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>提交一个 GitHub 仓库，内容至少包括：</p>
+<ol>
+<li>项目源代码；</li>
+<li><code>README.md</code>；</li>
+<li>一张运行截图或一段简短演示说明；</li>
+<li>一段“我遇到的问题和解决方法”；</li>
+<li>一段“AI 或 Codex 帮我做了什么、我怎样验收”的反思。</li>
+</ol>
+<p>如果真实 API 暂未接通，也可以提交“模拟数据版本”，但必须在 README 中说明当前完成程度。</p>
+<h3 id="11-本课要点">11. 本课要点<a class="h-anchor" href="#11-本课要点" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<ul>
+<li>DeepSeek API 是给自己的程序调用的接口。</li>
+<li>ChatGPT 和 Codex 负责辅助学习、规划、编程和检查。</li>
+<li>Codex 生成的代码必须经过运行和人工测试。</li>
+<li>API Key 只能安全存放在后端或本地环境变量中。</li>
+<li>Git 记录版本，GitHub 保存远程版本并提交作业。</li>
+</ul>
+<hr /></div></section>
+<section class="chapter"><header class="chapter-head"><span class="ghost-no" aria-hidden="true">04</span><p class="kicker">第三次课</p><h2 id="四第三次课githubai-笔记部署与-skills">第三次课：GitHub、AI 笔记、部署与 Skills<a class="h-anchor" href="#四第三次课githubai-笔记部署与-skills" aria-label="复制本节链接" title="复制链接">&#182;</a></h2></header><nav class="chapter-toc" aria-label="本章小节"><span class="toc-label">本章小节</span><div class="toc-chips"><a class="chip" href="#1-本课目标_2">本课目标</a><a class="chip" href="#2-github-基础">GitHub 基础</a><a class="chip" href="#3-用分支完成一次小修改">用分支完成一次小修改</a><a class="chip" href="#4-用-markdown-写-ai-应用笔记">用 Markdown 写 AI 应用笔记</a><a class="chip" href="#5-上传笔记到-github">上传笔记到 GitHub</a><a class="chip" href="#6-部署为可访问的网页">部署为可访问的网页</a><a class="chip" href="#7-什么是-skill">什么是 Skill</a><a class="chip" href="#8-示例课程笔记整理-skill">示例：课程笔记整理 Skill</a><a class="chip" href="#9-第三次课作业">第三次课作业</a><a class="chip" href="#10-本课要点">本课要点</a></div></nav><div class="chapter-body"><h3 id="1-本课目标_2">1. 本课目标<a class="h-anchor" href="#1-本课目标_2" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>第三次课把前两次的成果整理成可以长期使用和展示的作品：</p>
+<ol>
+<li>掌握 GitHub 仓库的常用页面和基础协作流程；</li>
+<li>用 Markdown 整理 AI 应用课程笔记；</li>
+<li>把笔记上传到 GitHub 并发布网页；</li>
+<li>理解 Skill 的作用，制作一个简单的课程笔记 Skill；</li>
+<li>形成“修改—检查—提交—发布”的完整习惯。</li>
+</ol>
+<h3 id="2-github-基础">2. GitHub 基础<a class="h-anchor" href="#2-github-基础" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>一个仓库可以理解为“项目文件夹 + 修改历史 + 协作工具”。</p>
+<p>常用页面：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>页面或区域</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code</td>
+<td>查看文件、目录和最近修改</td>
+</tr>
+<tr>
+<td>README</td>
+<td>说明项目是什么、怎样使用</td>
+</tr>
+<tr>
+<td>Issues</td>
+<td>记录问题、任务和改进建议</td>
+</tr>
+<tr>
+<td>Pull requests</td>
+<td>提议合并一组修改，并让其他人检查</td>
+</tr>
+<tr>
+<td>Actions</td>
+<td>自动执行测试、构建和发布任务</td>
+</tr>
+<tr>
+<td>Settings</td>
+<td>修改仓库名称、可见性、Pages 等设置</td>
+</tr>
+<tr>
+<td>Commits</td>
+<td>查看每一次提交记录和对应修改</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="本地远程与提交的关系">本地、远程与提交的关系</h4>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">编辑文件 -&gt; 暂存修改 -&gt; 创建提交 -&gt; 推送到 GitHub
+  工作区      staging       commit         remote
+</code></pre></div>
+<p>几个常用命令的含义：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git status</code></td>
+<td>查看哪些文件被修改</td>
+</tr>
+<tr>
+<td><code>git diff</code></td>
+<td>查看具体改了哪些内容</td>
+</tr>
+<tr>
+<td><code>git add 文件名</code></td>
+<td>把指定文件放入下一次提交</td>
+</tr>
+<tr>
+<td><code>git commit -m "说明"</code></td>
+<td>在本地创建一个版本记录</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>获取远程仓库的最新修改</td>
+</tr>
+<tr>
+<td><code>git push</code></td>
+<td>把本地提交上传到 GitHub</td>
+</tr>
+<tr>
+<td><code>git log --oneline</code></td>
+<td>查看简洁的提交历史</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="每天的推荐流程">每天的推荐流程</h4>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">先 pull
+-&gt; 查看 status
+-&gt; 修改并测试
+-&gt; add
+-&gt; commit
+-&gt; push
+</code></pre></div>
+<p>如果团队协作，不要在开始修改前长期不拉取远程变化。也不要随意使用强制推送，它可能覆盖其他人的提交。</p>
+<h3 id="3-用分支完成一次小修改">3. 用分支完成一次小修改<a class="h-anchor" href="#3-用分支完成一次小修改" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>分支适合在不影响主版本的情况下整理一组修改。初学阶段可以这样练习：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">PowerShell</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">git switch -c docs/session-3-notes
+git status
+</code></pre></div>
+<p>完成修改和测试后：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">PowerShell</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">git add .
+git commit -m &quot;docs: 整理第三次课程笔记&quot;
+git push -u origin docs/session-3-notes
+</code></pre></div>
+<p>随后在 GitHub 页面创建 Pull Request，检查文件差异并合并到 <code>main</code>。如果课程不要求 PR，也可以直接在 <code>main</code> 分支提交，但要注意保持提交信息清晰。</p>
+<h3 id="4-用-markdown-写-ai-应用笔记">4. 用 Markdown 写 AI 应用笔记<a class="h-anchor" href="#4-用-markdown-写-ai-应用笔记" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>Markdown 的优点是：纯文本、易修改、适合版本管理，也能直接发布为网页。</p>
+<p>常用语法：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">Markdown</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-markdown"># 一级标题
+## 二级标题
+
+- 无序列表
+- 第二项
+
+1. 有序步骤
+2. 第二步
+
+**加粗**
+
+[文字链接](https://example.com)
+
+![图片说明](images/example.png)
+
+&gt; 这里是一段提示或引用
+
+- [ ] 未完成任务
+- [x] 已完成任务
+</code></pre></div>
+<p>代码块建议标出语言：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">Markdown</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-markdown">```python
+print(&quot;Hello, AI&quot;)
+```
+</code></pre></div>
+<h4 id="推荐的笔记结构">推荐的笔记结构</h4>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">课程名称/
+├─ README.md
+├─ docs/
+│  ├─ index.md
+│  ├─ images/
+│  └─ notes/
+│     ├─ session-1.md
+│     ├─ session-2.md
+│     └─ session-3.md
+└─ skills/
+   └─ course-notes/
+      └─ SKILL.md
+</code></pre></div>
+<p>每一课都可以使用相同结构：</p>
+<ol>
+<li>本课目标；</li>
+<li>核心概念；</li>
+<li>操作步骤；</li>
+<li>示例或截图；</li>
+<li>常见问题；</li>
+<li>作业；</li>
+<li>我的复盘。</li>
+</ol>
+<h3 id="5-上传笔记到-github">5. 上传笔记到 GitHub<a class="h-anchor" href="#5-上传笔记到-github" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>有两种常见方式。</p>
+<h4 id="方式-a网页上传适合第一次使用">方式 A：网页上传，适合第一次使用</h4>
+<ol>
+<li>在 GitHub 创建新仓库；</li>
+<li>选择添加文件；</li>
+<li>上传 Markdown 文件和图片；</li>
+<li>填写提交说明；</li>
+<li>提交到 <code>main</code> 分支。</li>
+</ol>
+<p>网页上传适合少量文件，但不容易整体检查路径，也不方便在本地预览。</p>
+<h4 id="方式-b本地-git-提交推荐长期使用">方式 B：本地 Git 提交，推荐长期使用</h4>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">PowerShell</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-powershell">git status
+git add .
+git commit -m &quot;docs: 添加人工智能应用课程笔记&quot;
+git push
+</code></pre></div>
+<p>提交前检查：</p>
+<ul>
+<li>图片路径大小写是否一致；</li>
+<li>文件名是否包含空格或不适合网址的字符；</li>
+<li>是否误传了缓存、压缩包或密钥；</li>
+<li>Markdown 预览中链接和图片是否正常。</li>
+</ul>
+<h3 id="6-部署为可访问的网页">6. 部署为可访问的网页<a class="h-anchor" href="#6-部署为可访问的网页" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>可以优先使用课程指定的平台。如果课程允许 GitHub Pages，一种低难度做法是把网页入口放在 <code>docs/index.md</code>，然后从仓库设置中发布。</p>
+<p>建议结构：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">repository/
+├─ README.md
+└─ docs/
+   ├─ index.md
+   └─ images/
+</code></pre></div>
+<p>大致步骤：</p>
+<ol>
+<li>创建 <code>docs/index.md</code>，写入首页标题、课程介绍和章节链接；</li>
+<li>确保图片放在 <code>docs/images/</code> 并使用相对路径；</li>
+<li>提交并推送到 GitHub；</li>
+<li>打开仓库 <code>Settings</code>，找到 <code>Pages</code>；</li>
+<li>选择从分支发布，并选中 <code>main</code> 分支与 <code>/docs</code> 目录；</li>
+<li>保存后等待平台部署；</li>
+<li>打开生成的网址，检查首页、图片和章节链接。</li>
+</ol>
+<p>GitHub 的界面文字可能更新，以当前设置页面为准。若学校平台或课程已有部署方式，优先按老师步骤执行。</p>
+<h4 id="发布后检查">发布后检查</h4>
+<ul>
+<li class="task"><input aria-label="首页能在未登录状态下打开；" class="task-check" type="checkbox" /><span class="task-text">首页能在未登录状态下打开；</span></li>
+<li class="task"><input aria-label="标题、姓名和课程信息正确；" class="task-check" type="checkbox" /><span class="task-text">标题、姓名和课程信息正确；</span></li>
+<li class="task"><input aria-label="所有章节链接都能打开；" class="task-check" type="checkbox" /><span class="task-text">所有章节链接都能打开；</span></li>
+<li class="task"><input aria-label="图片没有裂图；" class="task-check" type="checkbox" /><span class="task-text">图片没有裂图；</span></li>
+<li class="task"><input aria-label="手机宽度下可以阅读；" class="task-check" type="checkbox" /><span class="task-text">手机宽度下可以阅读；</span></li>
+<li class="task"><input aria-label="代码块没有横向溢出；" class="task-check" type="checkbox" /><span class="task-text">代码块没有横向溢出；</span></li>
+<li class="task"><input aria-label="页面不包含真实 API Key、手机号等敏感信息；" class="task-check" type="checkbox" /><span class="task-text">页面不包含真实 API Key、手机号等敏感信息；</span></li>
+<li class="task"><input aria-label="README 中写有发布网址。" class="task-check" type="checkbox" /><span class="task-text">README 中写有发布网址。</span></li>
+</ul>
+<p>部署成功不等于内容完成。发布后仍要检查文字、来源和排版。</p>
+<h3 id="7-什么是-skill">7. 什么是 Skill<a class="h-anchor" href="#7-什么是-skill" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>Prompt 通常解决“这一次要做什么”，项目规则解决“在这个项目中长期遵守什么”，Skill 则把一类重复任务的做法保存下来。</p>
+<p>可以把 Skill 理解为一份给 AI 的工作手册：</p>
+<ul>
+<li>什么时候使用；</li>
+<li>先检查什么；</li>
+<li>按什么步骤做；</li>
+<li>输出应该是什么样；</li>
+<li>哪些事情不能做。</li>
+</ul>
+<p>Codex Skill 通常是一个包含 <code>SKILL.md</code> 的目录。<code>SKILL.md</code> 开头使用 YAML 写明名称和用途，后面使用 Markdown 写操作步骤。具体存放位置以当前 Codex 版本和课程环境为准；项目级技能常见的组织方式是把技能放在仓库的技能目录中，例如 <code>.agents/skills/ai-course-notes/SKILL.md</code>。</p>
+<h4 id="skillprompt-与项目规则的区别">Skill、Prompt 与项目规则的区别</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>形式</th>
+<th>作用范围</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt</td>
+<td>一次任务</td>
+<td>“请把这段文字归纳成三点”</td>
+</tr>
+<tr>
+<td><code>AGENTS.md</code></td>
+<td>当前项目的长期规则</td>
+<td>“修改后必须运行测试”</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>可重复调用的流程</td>
+<td>“每次整理课程笔记都按固定模板检查”</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="8-示例课程笔记整理-skill">8. 示例：课程笔记整理 Skill<a class="h-anchor" href="#8-示例课程笔记整理-skill" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>下面是一份初学者可用的最小 Skill 草稿：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">Markdown</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-markdown">---
+name: ai-course-notes
+description: 当用户要求整理、改写或检查人工智能应用课程笔记时使用；按固定结构输出，并标出需要人工核验的内容。
+---
+
+# AI 课程笔记整理
+
+## 工作流程
+
+1. 确认课次、主题和原始材料。
+2. 提取核心概念、操作步骤、示例和作业。
+3. 用“概念—操作—作业—验收”的结构整理。
+4. 保留用户原有观点，不擅自添加未经确认的课程内容。
+5. 对产品功能、价格、模型名等易变化信息注明需要核验。
+6. 最后给出待办清单和待确认问题。
+
+## 输出格式
+
+- 本课目标
+- 核心概念
+- 操作步骤
+- 示例
+- 常见问题
+- 作业
+- 我的复盘
+
+## 安全要求
+
+- 不输出 API Key、密码或个人隐私。
+- 不把推测写成事实。
+- 不删除用户原有内容，重大调整前先说明。
+</code></pre></div>
+<p>测试时可以要求：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">请使用 ai-course-notes Skill，把第三次课的材料整理成一份复习笔记。
+先检查原稿，再按 Skill 的输出格式生成，最后列出仍需确认的内容。
+</code></pre></div>
+<p>判断 Skill 是否有效，可以检查：</p>
+<ul>
+<li>它是否只在相关任务中触发；</li>
+<li>输出结构是否稳定；</li>
+<li>是否遵守安全要求；</li>
+<li>是否减少重复交代提示词的工作；</li>
+<li>遇到缺失信息时是否主动标注，而不是编造。</li>
+</ul>
+<h3 id="9-第三次课作业">9. 第三次课作业<a class="h-anchor" href="#9-第三次课作业" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>完成以下四项：</p>
+<ol>
+<li>把前三次课程笔记整理成统一的 Markdown 结构；</li>
+<li>上传到 GitHub，并保留清晰的提交记录；</li>
+<li>发布一个可访问的笔记页面，把网址写进 README；</li>
+<li>创建一个课程笔记 Skill，并用一段真实材料测试。</li>
+</ol>
+<p>建议额外提交一张“修改前后对比”截图，展示 AI 辅助整理和人工修订的过程。</p>
+<h3 id="10-本课要点">10. 本课要点<a class="h-anchor" href="#10-本课要点" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<ul>
+<li>GitHub 不只是网盘，还保存版本和协作过程。</li>
+<li>Markdown 适合可持续维护的课程笔记。</li>
+<li>部署前必须检查链接、图片、移动端显示和敏感信息。</li>
+<li>Skill 的价值在于把重复流程变成稳定、可复用的工作手册。</li>
+</ul>
+<hr /></div></section>
+<section class="chapter"><header class="chapter-head"><span class="ghost-no" aria-hidden="true">05</span><p class="kicker">第四次课</p><h2 id="五第四次课ai-辅助复习与成果展示">第四次课：AI 辅助复习与成果展示<a class="h-anchor" href="#五第四次课ai-辅助复习与成果展示" aria-label="复制本节链接" title="复制链接">&#182;</a></h2></header><nav class="chapter-toc" aria-label="本章小节"><span class="toc-label">本章小节</span><div class="toc-chips"><a class="chip" href="#1-本课目标_3">本课目标</a><a class="chip" href="#2-整理复习内容">整理复习内容</a><a class="chip" href="#3-制作简短成果展示">制作简短成果展示</a><a class="chip" href="#4-第四次课作业">第四次课作业</a><a class="chip" href="#5-本课要点">本课要点</a></div></nav><div class="chapter-body"><h3 id="1-本课目标_3">1. 本课目标<a class="h-anchor" href="#1-本课目标_3" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>第四次课以复习和展示为主，不增加复杂的新技术。学完后应当能够：</p>
+<ol>
+<li>用 AI 把前三次课程内容整理成复习提纲；</li>
+<li>根据笔记生成学习卡片或自测题，并人工检查答案；</li>
+<li>用 3 分钟介绍自己的 GitHub 仓库和在线笔记；</li>
+<li>完成课程材料的最终检查与发布。</li>
+</ol>
+<h3 id="2-整理复习内容">2. 整理复习内容<a class="h-anchor" href="#2-整理复习内容" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>可以先让 AI 根据前三次笔记生成一份复习提纲，再自己删减和修正。</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">请阅读前三次课程笔记，按“第一次课、第二次课、第三次课”整理一份复习提纲。
+
+要求：
+1. 每课保留 3—5 个最重要的知识点；
+2. 每课列出 2 个必须掌握的操作；
+3. 标出三个最容易出错的地方；
+4. 最后生成 10 张学习卡片，每张包含问题和答案；
+5. 不确定或笔记中没有的内容标注“待确认”，不要编造。
+</code></pre></div>
+<p>检查复习材料时，重点核对：</p>
+<ul>
+<li>API Key 为什么不能公开；</li>
+<li>Codex、Git 和 GitHub 的区别；</li>
+<li>Git 提交与推送的基本流程；</li>
+<li>Markdown 笔记的链接和图片路径；</li>
+<li>GitHub Pages 是否仍能公开访问；</li>
+<li>页面中是否包含密码、密钥或个人隐私。</li>
+</ul>
+<h3 id="3-制作简短成果展示">3. 制作简短成果展示<a class="h-anchor" href="#3-制作简短成果展示" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<p>展示只使用已经完成的内容，不要求重新开发复杂功能。可以使用 4 页材料：</p>
+<ol>
+<li><strong>项目简介</strong>：我制作了什么；</li>
+<li><strong>学习过程</strong>：我怎样使用 AI、Codex 和 GitHub；</li>
+<li><strong>成果演示</strong>：展示仓库和在线笔记；</li>
+<li><strong>复盘</strong>：AI 帮助了什么、我人工修改了什么、还有什么不足。</li>
+</ol>
+<p>演示时间控制在 3 分钟左右。可以提前让 AI 帮助压缩文字，但不要让它替自己编造完成情况。</p>
+<h3 id="4-第四次课作业">4. 第四次课作业<a class="h-anchor" href="#4-第四次课作业" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<ul>
+<li class="task"><input aria-label="完成一份三课复习提纲；" class="task-check" type="checkbox" /><span class="task-text">完成一份三课复习提纲；</span></li>
+<li class="task"><input aria-label="生成并检查 10 张学习卡片或 5 道复习题；" class="task-check" type="checkbox" /><span class="task-text">生成并检查 10 张学习卡片或 5 道复习题；</span></li>
+<li class="task"><input aria-label="准备一份 4 页、约 3 分钟的成果展示；" class="task-check" type="checkbox" /><span class="task-text">准备一份 4 页、约 3 分钟的成果展示；</span></li>
+<li class="task"><input aria-label="更新 GitHub 仓库中的课程笔记；" class="task-check" type="checkbox" /><span class="task-text">更新 GitHub 仓库中的课程笔记；</span></li>
+<li class="task"><input aria-label="检查在线笔记页面能够正常访问；" class="task-check" type="checkbox" /><span class="task-text">检查在线笔记页面能够正常访问；</span></li>
+<li class="task"><input aria-label="写一段“AI 帮助了什么、我如何验收”的复盘。" class="task-check" type="checkbox" /><span class="task-text">写一段“AI 帮助了什么、我如何验收”的复盘。</span></li>
+</ul>
+<h3 id="5-本课要点">5. 本课要点<a class="h-anchor" href="#5-本课要点" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<ul>
+<li>AI 可以加快复习材料整理，但答案和事实仍要人工核对。</li>
+<li>展示重点是说清学习过程和实际成果，不需要堆叠复杂技术。</li>
+<li>GitHub 仓库用于保存和展示过程，GitHub Pages 用于公开在线阅读。</li>
+<li>第四次课是前三次内容的整理、复查和展示。</li>
+</ul>
+<hr /></div></section>
+<section class="chapter"><header class="chapter-head"><span class="ghost-no" aria-hidden="true">06</span><p class="kicker">提示词工具箱</p><h2 id="六常用提示词模板">常用提示词模板<a class="h-anchor" href="#六常用提示词模板" aria-label="复制本节链接" title="复制链接">&#182;</a></h2></header><nav class="chapter-toc" aria-label="本章小节"><span class="toc-label">本章小节</span><div class="toc-chips"><a class="chip" href="#1-解释概念">解释概念</a><a class="chip" href="#2-整理课程笔记">整理课程笔记</a><a class="chip" href="#3-让-codex-修改项目">让 Codex 修改项目</a><a class="chip" href="#4-解释报错">解释报错</a><a class="chip" href="#5-生成提交信息">生成提交信息</a></div></nav><div class="chapter-body"><h3 id="1-解释概念">1. 解释概念<a class="h-anchor" href="#1-解释概念" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">请面向没有相关基础的大学生解释【概念】。
+
+要求：
+1. 先用一句话概括；
+2. 给一个日常生活例子；
+3. 说明它不是什么，避免常见误解；
+4. 列出两个使用场景和一个限制；
+5. 最后用三道小题检查我是否理解。
+</code></pre></div>
+<h3 id="2-整理课程笔记">2. 整理课程笔记<a class="h-anchor" href="#2-整理课程笔记" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">下面是课程原始材料。请整理成复习笔记。
+
+保留：
+- 老师讲过的关键概念；
+- 操作步骤；
+- 作业要求。
+
+补充：
+- 对不清楚的地方单独标记；
+- 不编造未出现的工具功能和课程要求。
+
+输出结构：
+1. 本课目标；
+2. 核心概念；
+3. 操作步骤；
+4. 示例；
+5. 常见问题；
+6. 作业与验收。
+</code></pre></div>
+<h3 id="3-让-codex-修改项目">3. 让 Codex 修改项目<a class="h-anchor" href="#3-让-codex-修改项目" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">请先检查当前项目和相关文件，说明问题原因以及最小修改方案。
+
+任务：【具体需求】
+
+限制：
+- 不删除无关文件；
+- 不写死任何密钥；
+- 保持现有技术栈；
+- 修改后运行测试或启动检查；
+- 最后说明修改了哪些文件、怎样验证。
+</code></pre></div>
+<h3 id="4-解释报错">4. 解释报错<a class="h-anchor" href="#4-解释报错" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">下面是我运行项目时遇到的错误。
+
+请按以下顺序回答：
+1. 用通俗语言解释错误含义；
+2. 指出最可能的三个原因；
+3. 给出不破坏现有文件的检查步骤；
+4. 如果需要改代码，先说明修改范围；
+5. 最后给出验证是否修复的方法。
+
+不要输出或索要我的 API Key。
+</code></pre></div>
+<h3 id="5-生成提交信息">5. 生成提交信息<a class="h-anchor" href="#5-生成提交信息" aria-label="复制本节链接" title="复制链接">&#182;</a></h3>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">请根据下面的文件修改摘要，生成 3 个简洁的 Git 提交信息。
+采用“类型: 说明”的格式，类型可用 feat、fix、docs、style、refactor。
+说明要描述结果，不要写“修改代码”这类空泛内容。
+</code></pre></div>
+<hr /></div></section>
+<section class="chapter"><header class="chapter-head"><span class="ghost-no" aria-hidden="true">07</span><p class="kicker">术语速查</p><h2 id="七术语速查">术语速查<a class="h-anchor" href="#七术语速查" aria-label="复制本节链接" title="复制链接">&#182;</a></h2></header><div class="chapter-body"><div class="table-wrap"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>通俗解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI</td>
+<td>让计算机完成感知、理解、生成、决策等任务的技术的统称</td>
+</tr>
+<tr>
+<td>大语言模型</td>
+<td>根据上下文生成文字等内容的模型</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>给 AI 的任务说明和上下文</td>
+</tr>
+<tr>
+<td>上下文</td>
+<td>AI 在当前任务中可以参考的信息</td>
+</tr>
+<tr>
+<td>Token</td>
+<td>模型处理文本时使用的计量单位之一</td>
+</tr>
+<tr>
+<td>幻觉</td>
+<td>AI 生成看似合理但实际错误或无来源内容</td>
+</tr>
+<tr>
+<td>API</td>
+<td>两个软件之间按约定交换数据和功能的接口</td>
+</tr>
+<tr>
+<td>API Key</td>
+<td>调用 API 时用来识别和授权调用者的凭证</td>
+</tr>
+<tr>
+<td>Base URL</td>
+<td>API 请求的基础地址</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>本地版本管理工具</td>
+</tr>
+<tr>
+<td>GitHub</td>
+<td>托管 Git 仓库、协作和发布项目的平台</td>
+</tr>
+<tr>
+<td>Repository</td>
+<td>仓库，包含文件、版本历史和项目配置</td>
+</tr>
+<tr>
+<td>Commit</td>
+<td>一次有说明的版本记录</td>
+</tr>
+<tr>
+<td>Branch</td>
+<td>独立开发一组修改的分支</td>
+</tr>
+<tr>
+<td>Pull Request</td>
+<td>请求把一组修改合并到目标分支，并接受检查和讨论</td>
+</tr>
+<tr>
+<td>Deploy</td>
+<td>把项目发布到服务器或托管平台，使用户可以访问</td>
+</tr>
+<tr>
+<td>Markdown</td>
+<td>用简单标记排版的纯文本格式</td>
+</tr>
+<tr>
+<td>Skill</td>
+<td>封装某类重复任务流程的可复用说明和资源</td>
+</tr>
+<tr>
+<td>README</td>
+<td>项目首页说明文档</td>
+</tr>
+</tbody>
+</table></div>
+<hr /></div></section>
+<section class="chapter"><header class="chapter-head"><span class="ghost-no" aria-hidden="true">08</span><p class="kicker">复盘模板</p><h2 id="八每课复盘模板">每课复盘模板<a class="h-anchor" href="#八每课复盘模板" aria-label="复制本节链接" title="复制链接">&#182;</a></h2></header><div class="chapter-body"><p>每一课结束后填写：</p>
+<div class="code"><div class="code-head"><span class="code-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="code-lang">TEXT</span><button type="button" class="code-copy" aria-label="复制代码">复制</button></div><pre><code class="language-text">课次：
+日期：
+本课主题：
+
+我学会的 3 个概念：
+1.
+2.
+3.
+
+我能独立完成的 2 个操作：
+1.
+2.
+
+我仍然困惑的 1 个问题：
+1.
+
+本课作品或作业：
+
+AI 帮我完成的内容：
+
+我亲自检查或修改的内容：
+
+下一步：
+</code></pre></div>
+<p>三次课结束时，可以用下面的总检查表：</p>
+<ul>
+<li class="task"><input aria-label="能根据任务选择合适的 AI 工具；" class="task-check" type="checkbox" /><span class="task-text">能根据任务选择合适的 AI 工具；</span></li>
+<li class="task"><input aria-label="能写出包含背景、限制和输出格式的提示词；" class="task-check" type="checkbox" /><span class="task-text">能写出包含背景、限制和输出格式的提示词；</span></li>
+<li class="task"><input aria-label="知道 API 与网页版 AI 的区别；" class="task-check" type="checkbox" /><span class="task-text">知道 API 与网页版 AI 的区别；</span></li>
+<li class="task"><input aria-label="知道 API Key 为什么不能公开；" class="task-check" type="checkbox" /><span class="task-text">知道 API Key 为什么不能公开；</span></li>
+<li class="task"><input aria-label="能在 Codex 中创建和修改小项目；" class="task-check" type="checkbox" /><span class="task-text">能在 Codex 中创建和修改小项目；</span></li>
+<li class="task"><input aria-label="能运行项目并检查生成结果；" class="task-check" type="checkbox" /><span class="task-text">能运行项目并检查生成结果；</span></li>
+<li class="task"><input aria-label="能用 Git 创建提交；" class="task-check" type="checkbox" /><span class="task-text">能用 Git 创建提交；</span></li>
+<li class="task"><input aria-label="能把仓库推送到 GitHub；" class="task-check" type="checkbox" /><span class="task-text">能把仓库推送到 GitHub；</span></li>
+<li class="task"><input aria-label="能用 Markdown 整理笔记；" class="task-check" type="checkbox" /><span class="task-text">能用 Markdown 整理笔记；</span></li>
+<li class="task"><input aria-label="能检查并发布一个网页；" class="task-check" type="checkbox" /><span class="task-text">能检查并发布一个网页；</span></li>
+<li class="task"><input aria-label="能创建一个简单 Skill。" class="task-check" type="checkbox" /><span class="task-text">能创建一个简单 Skill。</span></li>
+</ul>
+<hr /></div></section>
+<section class="chapter"><header class="chapter-head"><span class="ghost-no" aria-hidden="true">09</span><p class="kicker">延伸阅读</p><h2 id="九参考资料">参考资料<a class="h-anchor" href="#九参考资料" aria-label="复制本节链接" title="复制链接">&#182;</a></h2></header><div class="chapter-body"><p>以下资料用于核对工具与操作概念：</p>
+<ol>
+<li><a href="https://api-docs.deepseek.com/zh-cn/quick_start/your_first_api_call.md" target="_blank" rel="noopener noreferrer">DeepSeek API：首次调用 API</a></li>
+<li><a href="https://api-docs.deepseek.com/zh-cn/api/create-chat-completion/" target="_blank" rel="noopener noreferrer">DeepSeek API：Chat Completions</a></li>
+<li><a href="https://developers.openai.com/codex" target="_blank" rel="noopener noreferrer">OpenAI Codex 官方文档</a></li>
+<li><a href="https://docs.github.com/en/get-started/start-your-journey/hello-world" target="_blank" rel="noopener noreferrer">GitHub Docs：Hello World</a></li>
+<li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener noreferrer">GitHub Docs：创建仓库</a></li>
+<li><a href="https://docs.github.com/en/pages" target="_blank" rel="noopener noreferrer">GitHub Pages 文档</a></li>
+</ol>
+<blockquote>
+<p>产品页面、模型名称、价格和可用功能可能变化。遇到与截图或课堂演示不一致的地方，以当前官方页面和老师提供的课程环境为准。</p>
+</blockquote></div></section>
+    <footer class="page-footer">
+      <div>
+        <span>整理于 2026-12-07</span><span class="dot">·</span>
+        <span>共 4 次课程 / 9 个章节</span>
+      </div>
+      <div class="print-hide">
+        <a href="https://github.com/CXT-ui/ai-application-course-notes" target="_blank" rel="noopener noreferrer">CXT-ui/ai-application-course-notes</a>
+        <span class="dot">·</span>
+        <a href="https://github.com/CXT-ui/ai-application-course-notes/blob/main/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%BA%94%E7%94%A8%E8%AF%BE%E7%A8%8B%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0.md" target="_blank" rel="noopener noreferrer">Markdown 原稿</a>
+        <span class="dot">·</span>
+        <a href="#top">回到顶部</a>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<button class="to-top" id="toTop" aria-label="回到顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var root = document.documentElement;
+  var LS_THEME = 'cxt-ai-notes-theme';
+  var LS_TASKS = 'cxt-ai-notes-tasks';
+  var LS_SIZE = 'cxt-ai-notes-size';
+  var DEFAULT_SIZE = 15.5;
+  var MOBILE = 1024;
+
+  function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+  function $$(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+
+  /* ---------- 主题 ---------- */
+  var themeBtn = $('#themeBtn');
+  function applyThemeLabel() {
+    var dark = root.classList.contains('dark');
+    if (themeBtn) {
+      themeBtn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+      themeBtn.setAttribute('title', dark ? '浅色模式' : '深色模式');
+    }
+    var meta = $('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0d1211' : '#f5f2ea');
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function () {
+      root.classList.toggle('dark');
+      try { localStorage.setItem(LS_THEME, root.classList.contains('dark') ? 'dark' : 'light'); } catch (e) {}
+      applyThemeLabel();
+    });
+  }
+  applyThemeLabel();
+
+  /* ---------- 移动端抽屉 ---------- */
+  var menuBtn = $('#menuBtn');
+  var closeBtn = $('#navClose');
+  var overlay = $('#navOverlay');
+  var lastFocus = null;
+
+  function openNav() {
+    lastFocus = document.activeElement;
+    document.body.classList.add('nav-open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+    var close = $('#navClose');
+    if (close) close.focus({ preventScroll: true });
+  }
+  function closeNav() {
+    document.body.classList.remove('nav-open');
+    if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  if (menuBtn) menuBtn.addEventListener('click', openNav);
+  if (closeBtn) closeBtn.addEventListener('click', closeNav);
+  if (overlay) overlay.addEventListener('click', closeNav);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.classList.contains('nav-open')) closeNav();
+  });
+  window.addEventListener('resize', function () {
+    if (window.innerWidth > MOBILE && document.body.classList.contains('nav-open')) {
+      document.body.classList.remove('nav-open');
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+  $$('.sidebar a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (window.innerWidth <= MOBILE) closeNav();
+    });
+  });
+
+  /* ---------- 侧栏展开/收起 ---------- */
+  $$('.nav-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var group = btn.closest('.nav-group');
+      if (!group) return;
+      var open = group.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 搜索 ---------- */
+  var searchInput = $('#navSearch');
+  var nav = $('#sideNav');
+  var status = $('#searchStatus');
+  var groups = $$('.nav-group');
+  var searchTimer = null;
+
+  function clearSearch() {
+    if (!searchInput) return;
+    searchInput.value = '';
+    runFilter('');
+  }
+  function runFilter(q) {
+    q = (q || '').trim().toLowerCase();
+    if (!nav) return;
+    var chapters = 0, subs = 0;
+    groups.forEach(function (group) {
+      var mainLink = $('.nav-link', group);
+      var mainMatch = !q || (mainLink.getAttribute('data-search') || '').indexOf(q) > -1;
+      var subLinks = $$('.nav-sub a', group);
+      var groupHasVisibleSub = false;
+      subLinks.forEach(function (a) {
+        var li = a.parentElement;
+        var match = !q || mainMatch || (a.getAttribute('data-search') || '').indexOf(q) > -1;
+        li.classList.toggle('hidden', q && !match);
+        if (q && match) groupHasVisibleSub = true;
+      });
+      var visible = !q || mainMatch || groupHasVisibleSub;
+      group.classList.toggle('hidden', !!q && !visible);
+      if (q && visible) {
+        chapters++;
+        if (!mainMatch) {
+          subs += subLinks.filter(function (a) { return !a.parentElement.classList.contains('hidden'); }).length;
+        } else {
+          subs += subLinks.length;
+        }
+      }
+    });
+    nav.classList.toggle('filtering', !!q);
+    if (status) {
+      if (!q) {
+        status.classList.remove('show');
+        status.textContent = '';
+      } else {
+        status.classList.add('show');
+        status.textContent = chapters ? '找到 ' + chapters + ' 个章节 · ' + subs + ' 个小节' : '没有找到相关内容';
+      }
+    }
+    if (q) {
+      // 搜索时展开所有可见分组
+      groups.forEach(function (g) { if (!g.classList.contains('hidden')) g.classList.add('open'); });
+    } else {
+      // 清空搜索后收起分组，只保留当前阅读章节
+      groups.forEach(function (g) {
+        var isCurrent = g.getAttribute('data-chapter') === activeChapterId;
+        g.classList.toggle('open', isCurrent);
+        var btn = $('.nav-toggle', g);
+        if (btn) btn.setAttribute('aria-expanded', isCurrent ? 'true' : 'false');
+      });
+    }
+  }
+  if (searchInput) {
+    searchInput.addEventListener('input', function () {
+      clearTimeout(searchTimer);
+      var value = searchInput.value;
+      searchTimer = setTimeout(function () { runFilter(value); }, 90);
+    });
+    searchInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        var first = $$('#sideNav a[href^="#"]').filter(function (a) {
+          return a.offsetParent !== null && !a.closest('.hidden');
+        })[0];
+        if (first) {
+          first.click();
+          if (window.innerWidth <= MOBILE) closeNav();
+        }
+      }
+      if (e.key === 'Escape') {
+        if (searchInput.value) clearSearch();
+        else searchInput.blur();
+      }
+    });
+  }
+  var searchBtn = $('#searchBtn');
+  if (searchBtn) {
+    searchBtn.addEventListener('click', function () {
+      if (window.innerWidth <= MOBILE) openNav();
+      if (searchInput) searchInput.focus();
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    var typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement.isContentEditable;
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      if (window.innerWidth <= MOBILE) openNav();
+      if (searchInput) searchInput.focus();
+    }
+  });
+
+  /* ---------- 阅读进度 / 回到顶部 ---------- */
+  var bar = $('#progressBar');
+  var toTop = $('#toTop');
+  var ticking = false;
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var top = window.scrollY || doc.scrollTop || 0;
+    if (bar) bar.style.width = (max > 0 ? Math.min(100, Math.max(0, (top / max) * 100)) : 0) + '%';
+    if (toTop) toTop.classList.toggle('show', top > 640);
+    updateSpy(top);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      ticking = true;
+      onScroll();
+    }
+  }, { passive: true });
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+  /* ---------- 目录高亮 ---------- */
+  var headings = $$('main h2[id], main h3[id]');
+  var navLinks = {};
+  $$('#sideNav a[href^="#"]').forEach(function (a) {
+    var id = decodeURIComponent(a.getAttribute('href').slice(1));
+    if (!navLinks[id]) navLinks[id] = [];
+    navLinks[id].push(a);
+  });
+  var activeChapterId = null;
+
+  var lastActiveId = null;
+  function setActive(id, chapterId) {
+    if (id === lastActiveId && chapterId === activeChapterId && $$('#sideNav a.active').length) return;
+    lastActiveId = id;
+    $$('#sideNav a.active').forEach(function (a) { a.classList.remove('active'); });
+    (navLinks[id] || []).forEach(function (a) { a.classList.add('active'); });
+    (navLinks[chapterId] || []).forEach(function (a) { a.classList.add('active'); });
+  }
+  function openGroup(chapterId) {
+    groups.forEach(function (g) {
+      var isCurrent = g.getAttribute('data-chapter') === chapterId;
+      var shouldOpen = isCurrent;
+      if (shouldOpen) g.classList.add('open');
+      else if (!g.classList.contains('user-open')) g.classList.remove('open');
+      var btn = $('.nav-toggle', g);
+      if (btn) btn.setAttribute('aria-expanded', g.classList.contains('open') ? 'true' : 'false');
+    });
+  }
+  function updateSpy(top) {
+    if (!headings || !headings.length) return;
+    var offset = 92;
+    var current = headings[0];
+    for (var i = 0; i < headings.length; i++) {
+      if (headings[i].getBoundingClientRect().top <= offset) current = headings[i];
+      else break;
+    }
+    if (!current) return;
+    var chapter = current.closest ? current.closest('.chapter') : null;
+    var h2 = chapter ? $('h2[id]', chapter) : null;
+    var chapterId = h2 ? h2.id : current.id;
+    if (chapterId !== activeChapterId) {
+      activeChapterId = chapterId;
+      openGroup(chapterId);
+    }
+    setActive(current.id, chapterId);
+  }
+  // 用户手动打开的分组在滚动时保留
+  $$('.nav-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var g = btn.closest('.nav-group');
+      if (g) g.classList.toggle('user-open', g.classList.contains('open'));
+    });
+  });
+
+  /* ---------- 代码复制 ---------- */
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy failed'));
+      } catch (err) { reject(err); }
+    });
+  }
+  function flash(btn, doneText) {
+    var old = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', old);
+    btn.textContent = doneText;
+    btn.classList.add('done');
+    setTimeout(function () {
+      btn.textContent = old;
+      btn.classList.remove('done');
+    }, 1600);
+  }
+  $$('.code-copy').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var wrap = btn.closest('.code');
+      var code = wrap ? $('pre code', wrap) : null;
+      if (!code) return;
+      copyText(code.innerText.replace(/\n$/, '')).then(function () {
+        flash(btn, '已复制');
+      }).catch(function () {
+        flash(btn, '复制失败');
+      });
+    });
+  });
+
+  /* ---------- 标题锚点 ---------- */
+  var toast = $('#toast');
+  var toastTimer = null;
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 1800);
+  }
+  $$('.h-anchor').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var heading = a.closest('h2, h3, h4');
+      if (!heading || !heading.id) return;
+      var url = location.href.split('#')[0] + '#' + encodeURIComponent(heading.id);
+      history.replaceState(null, '', '#' + encodeURIComponent(heading.id));
+      copyText(url).then(function () { showToast('链接已复制'); })
+        .catch(function () { showToast('已更新地址栏链接'); });
+      heading.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  /* ---------- 学习清单 ---------- */
+  var taskMap = {};
+  try { taskMap = JSON.parse(localStorage.getItem(LS_TASKS) || '{}') || {}; } catch (e) { taskMap = {}; }
+  $$('.chapter').forEach(function (section) {
+    var id = section.querySelector('h2[id]');
+    var key = id ? id.id : 'chapter';
+    var checks = $$('.task-check', section);
+    checks.forEach(function (box, index) {
+      var fullKey = key + ':' + index;
+      var li = box.closest('li');
+      if (taskMap[fullKey]) {
+        box.checked = true;
+        if (li) li.classList.add('done');
+      }
+      box.addEventListener('change', function () {
+        taskMap[fullKey] = box.checked;
+        if (li) li.classList.toggle('done', box.checked);
+        try { localStorage.setItem(LS_TASKS, JSON.stringify(taskMap)); } catch (e) {}
+      });
+    });
+  });
+
+  /* ---------- 字号调节 ---------- */
+  function currentSize() {
+    var v = parseFloat(getComputedStyle(root).getPropertyValue('--content-size'));
+    return isNaN(v) ? DEFAULT_SIZE : v;
+  }
+  function setSize(px) {
+    px = Math.min(18, Math.max(14, Math.round(px * 2) / 2));
+    root.style.setProperty('--content-size', px + 'px');
+    try { localStorage.setItem(LS_SIZE, String(px)); } catch (e) {}
+  }
+  var savedSize = null;
+  try { savedSize = parseFloat(localStorage.getItem(LS_SIZE) || ''); } catch (e) {}
+  if (savedSize && savedSize >= 14 && savedSize <= 18) root.style.setProperty('--content-size', savedSize + 'px');
+  var minus = $('#fontMinus'), plus = $('#fontPlus'), reset = $('#fontReset');
+  if (minus) minus.addEventListener('click', function () { setSize(currentSize() - 0.5); });
+  if (plus) plus.addEventListener('click', function () { setSize(currentSize() + 0.5); });
+  if (reset) reset.addEventListener('click', function () {
+    root.style.removeProperty('--content-size');
+    try { localStorage.removeItem(LS_SIZE); } catch (e) {}
+  });
+
+  // 初始化状态
+  onScroll();
+})();
+
+</script>
+</body>
+</html>
